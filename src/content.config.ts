@@ -7,7 +7,6 @@ const writeups = defineCollection({
   schema: z.object({
     title: z.string(),
     description: z.string(),
-    category: z.string(),
     challengeCount: z.number().int().positive().optional(),
     order: z.number().int().default(0),
   }),

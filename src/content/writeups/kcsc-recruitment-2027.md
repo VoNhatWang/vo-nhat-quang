@@ -1,7 +1,6 @@
 ---
 title: KCSC Recruitment 2027
 description: Six web security challenges and lessons on server-side state, access control, and data handling.
-category: Web Security
 challengeCount: 6
 order: 1
 ---
