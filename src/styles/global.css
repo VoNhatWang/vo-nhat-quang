@@ -557,7 +557,7 @@ button {
 
 .article-layout {
   display: grid;
-  grid-template-columns: minmax(10rem, .31fr) minmax(0, 1fr);
+  grid-template-columns: max-content minmax(0, 1fr);
   align-items: start;
   gap: clamp(1.5rem, 4vw, 4rem);
   padding-top: clamp(1.25rem, 4vw, 2.5rem);
@@ -574,6 +574,8 @@ button {
   color: var(--body);
 }
 
+.article-toc .pixel-label { white-space: nowrap; }
+
 .article-toc ol { margin-top: .58rem; }
 
 .article-toc a {
@@ -581,6 +583,7 @@ button {
   padding-block: .29rem;
   font-size: .9rem;
   text-underline-offset: .22em;
+  white-space: nowrap;
 }
 
 .article-toc a:hover { color: var(--accent-text); text-decoration: underline; }
@@ -612,7 +615,15 @@ button {
   line-height: 1.16;
 }
 
+.article-copy code::before,
+.article-copy code::after,
+.article-copy blockquote p:first-of-type::before,
+.article-copy blockquote p:last-of-type::after {
+  content: none;
+}
+
 .article-copy img {
+  display: block;
   height: auto;
   border: 1px solid var(--border);
   border-radius: .55rem;
@@ -622,6 +633,16 @@ button {
   display: block;
   max-width: 100%;
   overflow-x: auto;
+}
+
+.article-copy ul.contains-task-list {
+  padding-inline-start: 0;
+  list-style: none;
+}
+
+.article-copy input[type="checkbox"] {
+  margin-inline-end: .45em;
+  accent-color: var(--accent-fill);
 }
 
 .achievement-article {
