@@ -38,6 +38,7 @@ const codeStreams = [
   'return state.version;',
   'items.map(read);',
 ];
+const codeColumns = Array.from({ length: 36 }, (_, index) => codeStreams[index % codeStreams.length]);
 ---
 
 <SiteLayout fullWidth>
@@ -45,10 +46,10 @@ const codeStreams = [
     <div class="hero-atmosphere" aria-hidden="true"></div>
     <div class="hero-grid" aria-hidden="true"></div>
     <div class="hero-code-rain" aria-hidden="true">
-      {codeStreams.map((stream, index) => (
+      {codeColumns.map((stream, index) => (
         <div class="hero-code-column" style={{
-          '--rain-left': `${3 + (94 * index) / (codeStreams.length - 1)}%`,
-          '--rain-duration': `${7 + (index * 7) % 5}s`,
+          '--rain-left': `${3 + (94 * index) / (codeColumns.length - 1)}%`,
+          '--rain-duration': `${4 + (index * 7) % 4}s`,
           '--rain-delay': `-${1 + (index * 4) % 11}s`,
         }}>
           <span>{stream}</span>
