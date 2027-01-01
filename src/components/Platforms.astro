@@ -62,15 +62,31 @@ const platforms = [
   const status = document.querySelector<HTMLElement>('[data-copy-status]');
 
   if (button && fallback && status && navigator.clipboard?.writeText) {
+    let hideTimer: number | undefined;
+    let clearTimer: number | undefined;
+
+    const showStatus = (message: string) => {
+      status.textContent = message;
+      status.classList.add('is-visible');
+      window.clearTimeout(hideTimer);
+      window.clearTimeout(clearTimer);
+      hideTimer = window.setTimeout(() => {
+        status.classList.remove('is-visible');
+        clearTimer = window.setTimeout(() => {
+          if (!status.classList.contains('is-visible')) status.textContent = '';
+        }, 260);
+      }, 2000);
+    };
+
     button.hidden = false;
     fallback.hidden = true;
     button.addEventListener('click', async () => {
       const handle = button.dataset.discord ?? '';
       try {
         await navigator.clipboard.writeText(handle);
-        status.textContent = `Copied ${handle}`;
+        showStatus(`Copied ${handle}`);
       } catch {
-        status.textContent = `Discord: ${handle}`;
+        showStatus(`Discord: ${handle}`);
       }
     });
   }

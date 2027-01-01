@@ -347,6 +347,14 @@ button {
   inset: calc(100% + .2rem) 0 auto;
   color: var(--accent-text);
   font-size: .8rem;
+  opacity: 0;
+  translate: 0 .3rem;
+  transition: opacity 260ms ease, translate 260ms cubic-bezier(.22, .68, .28, 1);
+}
+
+.platform-status.is-visible {
+  opacity: 1;
+  translate: 0 0;
 }
 
 .portfolio-section {
@@ -534,6 +542,7 @@ button {
 
 .page-heading h1 {
   margin-block: .21em;
+  margin-inline-start: -.05em;
   font-size: clamp(2.65rem, 6.6vw, 5.4rem);
   text-wrap: pretty;
 }
