@@ -1,5 +1,6 @@
 ---
-import '@fontsource-variable/newsreader';
+import '@fontsource-variable/geist';
+import '@fontsource/doto/latin-700.css';
 import '../styles/global.css';
 
 import { profile } from '../data/profile';
@@ -9,15 +10,16 @@ interface Props {
   title?: string;
   description?: string;
   noindex?: boolean;
+  fullWidth?: boolean;
 }
 
-const { title, description = profile.description, noindex = false } = Astro.props;
+const { title, description = profile.description, noindex = false, fullWidth = false } = Astro.props;
 const pageTitle = title ? `${title} | ${profile.name}` : `${profile.name} — Web Security`;
 const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin);
 ---
 
 <!doctype html>
-<html lang="vi">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -42,25 +44,28 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin);
     </script>
   </head>
   <body>
-    <a class="skip-link" href="#main">Đến nội dung chính</a>
+    <a class="skip-link" href="#main">Skip to main content</a>
     <header class="site-header">
       <div class="site-wrap header-inner">
-        <a class="wordmark" href={sitePath()} aria-label="Võ Nhật Quang, trang chủ">
+        <a class="wordmark" href={sitePath()} aria-label="Võ Nhật Quang, home">
           <span class="wordmark-mark" aria-hidden="true">VQ</span>
           <span>{profile.handle}</span>
         </a>
-        <nav class="main-nav" aria-label="Điều hướng chính">
-          <a href={sitePath('#cves')}>Nghiên cứu</a>
+        <nav class="main-nav" aria-label="Main navigation">
+          <a href={sitePath('#cves')}>Research</a>
           <a href={sitePath('write-ups/')}>Write-ups</a>
-          <a href={sitePath('#projects')}>Dự án</a>
+          <a href={sitePath('#projects')}>Projects</a>
         </nav>
-        <button class="theme-toggle" type="button" aria-label="Giao diện tối" aria-pressed="false" hidden>
-          <span class="theme-day" aria-hidden="true">☼</span>
-          <span class="theme-night" aria-hidden="true">☾</span>
-        </button>
+        <div class="header-actions">
+          <button class="theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false" hidden>
+            <span class="theme-day" aria-hidden="true">☼</span>
+            <span class="theme-night" aria-hidden="true">☾</span>
+          </button>
+          <a class="button button-primary header-contact" href={`mailto:${profile.email}`}>Contact <span class="arrow" aria-hidden="true">↗</span></a>
+        </div>
       </div>
     </header>
-    <main id="main" class="site-wrap">
+    <main id="main" class:list={['site-main', { 'site-wrap': !fullWidth }]}>
       <slot />
     </main>
     <footer class="site-footer">

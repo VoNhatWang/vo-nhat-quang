@@ -10,90 +10,109 @@ import { getWriteups } from '../lib/writeups';
 const writeups = await getWriteups();
 cves.sort((a, b) => b.cve.localeCompare(a.cve, undefined, { numeric: true }));
 certificates.sort((a, b) => b.issued.localeCompare(a.issued));
+
+const projectUrl = sitePath('projects/wangdefender/');
 ---
 
-<SiteLayout>
+<SiteLayout fullWidth>
   <section class="home-hero" id="about" aria-labelledby="intro-title">
-    <div>
-      <p class="meta-label hero-focus">Web Security</p>
-      <h1 id="intro-title">{profile.name}<span class="hero-period" aria-hidden="true">.</span></h1>
+    <div class="hero-grid" aria-hidden="true"></div>
+    <div class="site-wrap hero-inner">
+      <p class="pixel-label hero-kicker"><span class="signal-dot" aria-hidden="true"></span> Web security</p>
+      <h1 id="intro-title">{profile.name}</h1>
       <p class="hero-role">{profile.role}</p>
       <p class="hero-description">{profile.description}</p>
+      <div class="hero-actions">
+        <a class="button button-primary" href={sitePath('write-ups/')}>Read write-ups <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="button button-secondary" href="#cves">View research <span class="arrow" aria-hidden="true">↓</span></a>
+      </div>
     </div>
+  </section>
+
+  <div class="site-wrap portfolio">
     <Platforms />
-  </section>
 
-  <section id="cves" class="editorial-section" aria-labelledby="cves-title">
-    <div class="editorial-heading">
-      <h2 id="cves-title">Published CVEs</h2>
-      <a class="quiet-link" href={profile.patchstack}>Hồ sơ Patchstack <span aria-hidden="true">↗</span></a>
-    </div>
-    {
-      cves.length ? (
-        <ul class="entry-list" role="list">
-          {cves.map((data) => (
-            <li>
-              <a class="entry-link" href={data.url}>
-                <span><span class="meta-label">{data.cve}</span><span class="entry-title">{data.title}</span></span>
-                <span class="entry-arrow" aria-hidden="true">↗</span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <p class="empty-copy">Hồ sơ Patchstack hiện chưa hiển thị CVE công khai.</p>
-      )
-    }
-  </section>
+    <section id="cves" class="portfolio-section" aria-labelledby="cves-title">
+      <div class="section-heading">
+        <h2 id="cves-title">Published CVEs</h2>
+        <a class="text-link" href={profile.patchstack}>Patchstack profile <span class="arrow" aria-hidden="true">↗</span></a>
+      </div>
+      {
+        cves.length ? (
+          <ul class="entry-list" role="list">
+            {cves.map(({ cve, title, url }) => (
+              <li>
+                <a class="entry-link" href={url}>
+                  <span class="entry-main"><span class="meta-label entry-category">{cve}</span><span class="entry-title">{title}</span></span>
+                  <span class="entry-arrow arrow" aria-hidden="true">↗</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <div class="empty-state"><span class="state-mark" aria-hidden="true">—</span><p>No public CVEs are listed on my Patchstack profile yet.</p></div>
+        )
+      }
+    </section>
 
-  <section id="write-ups" class="editorial-section" aria-labelledby="writeups-title">
-    <div class="editorial-heading">
-      <h2 id="writeups-title">CTF Write-ups</h2>
-      <a class="quiet-link" href={sitePath('write-ups/')}>Tất cả bài viết <span aria-hidden="true">→</span></a>
-    </div>
-    <WriteupList entries={writeups.slice(0, 4)} />
-  </section>
+    <section id="write-ups" class="portfolio-section" aria-labelledby="writeups-title">
+      <div class="section-heading">
+        <h2 id="writeups-title">CTF Write-ups</h2>
+        <a class="text-link" href={sitePath('write-ups/')}>All write-ups <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+      <WriteupList entries={writeups.slice(0, 4)} />
+    </section>
 
-  <div class="portfolio-pair">
-    <section id="projects" class="editorial-section" aria-labelledby="projects-title">
-      <div class="editorial-heading"><h2 id="projects-title">Projects</h2></div>
-      <a class="project-feature" href={sitePath('projects/wangdefender/')}>
-        <span class="meta-label">Bảo mật mạng</span>
-        <span class="project-name">{wangDefender.name}</span>
-        <span class="entry-description">{wangDefender.title}</span>
-        <span class="quiet-link">Xem dự án <span aria-hidden="true">→</span></span>
+    <section id="projects" class="portfolio-section" aria-labelledby="projects-title">
+      <div class="section-heading"><h2 id="projects-title">Projects</h2></div>
+      <a class="project-feature" href={projectUrl}>
+        <div class="project-copy">
+          <span class="meta-label entry-category">Network security</span>
+          <h3>{wangDefender.name}</h3>
+          <p class="project-tagline">{wangDefender.title}</p>
+          <p>{wangDefender.description}</p>
+          <span class="text-link">View project <span class="arrow" aria-hidden="true">→</span></span>
+        </div>
+        <div class="project-diagram" aria-hidden="true">
+          <div class="diagram-label"><span class="signal-dot"></span> Defense layers</div>
+          <div class="diagram-layer"><span>Network</span><span>DDoS mitigation</span></div>
+          <div class="diagram-layer"><span>System</span><span>Intrusion prevention</span></div>
+          <div class="diagram-layer"><span>Data</span><span>Backup &amp; recovery</span></div>
+        </div>
       </a>
     </section>
 
-    <section id="achievements" class="editorial-section" aria-labelledby="achievements-title">
-      <div class="editorial-heading"><h2 id="achievements-title">Achievements</h2></div>
-      <div class="award-entry">
-        <p class="meta-label">VISEF 2025–2026</p>
-        <h3>Giải Ba</h3>
-        <p class="entry-description">Đề tài {wangDefender.name}.</p>
-        <a class="quiet-link" href={sitePath('projects/wangdefender/')}>Đề tài dự thi <span aria-hidden="true">→</span></a>
-      </div>
+    <section id="achievements" class="portfolio-section" aria-labelledby="achievements-title">
+      <div class="section-heading"><h2 id="achievements-title">Achievements</h2></div>
+      <a class="award-feature" href={projectUrl}>
+        <span class="award-rank" aria-hidden="true">3rd</span>
+        <div>
+          <h3>{wangDefender.competition}</h3>
+          <p>{wangDefender.award} for WangDefender</p>
+        </div>
+        <span class="entry-arrow arrow" aria-hidden="true">→</span>
+      </a>
+    </section>
+
+    <section id="certificates" class="portfolio-section" aria-labelledby="certificates-title">
+      <div class="section-heading"><h2 id="certificates-title">Certificates</h2></div>
+      {
+        certificates.length ? (
+          <ul class="entry-list" role="list">
+            {certificates.map(({ title, issuer, issued, url }) => (
+              <li class="certificate-entry">
+                <div>
+                  <span class="entry-title">{title}</span>
+                  <span class="entry-description">{issuer} · {issued}</span>
+                </div>
+                {url && <a class="text-link" href={url}>Verify <span class="arrow" aria-hidden="true">↗</span></a>}
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <div class="empty-state"><span class="state-mark" aria-hidden="true">—</span><p>No certificates listed yet.</p></div>
+        )
+      }
     </section>
   </div>
-
-  <section id="certificates" class="editorial-section" aria-labelledby="certificates-title">
-    <div class="editorial-heading"><h2 id="certificates-title">Certificates</h2></div>
-    {
-      certificates.length ? (
-        <ul class="entry-list" role="list">
-          {certificates.map((data) => (
-            <li class="certificate-entry">
-              <div>
-                <span class="entry-title">{data.title}</span>
-                <span class="entry-description">{data.issuer} · {data.issued}</span>
-              </div>
-              {data.url && <a class="quiet-link" href={data.url}>Xác thực <span aria-hidden="true">↗</span></a>}
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <p class="empty-copy">Chứng chỉ sẽ được bổ sung cùng thông tin xác thực.</p>
-      )
-    }
-  </section>
 </SiteLayout>

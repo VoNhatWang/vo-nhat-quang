@@ -1,53 +1,53 @@
 ---
 title: KCSC Recruitment 2027
-description: Tổng quan sáu bài Web Security và các bài học về kiểm tra trạng thái, phân quyền và xử lý dữ liệu.
+description: Six web security challenges and lessons on server-side state, access control, and data handling.
 category: Web Security
 challengeCount: 6
 order: 1
 ---
 
-KCSC Recruitment 2027 gồm sáu thử thách web ở ba mức độ. Bản biên tập này ghi lại câu hỏi bảo mật của từng bài và những điểm có thể áp dụng khi kiểm thử hoặc rà soát ứng dụng web.
+KCSC Recruitment 2027 featured six web challenges across three difficulty levels. This write-up covers the security question behind each challenge and the lessons that apply to testing or reviewing web applications.
 
 ## click2flag
 
-**Easy · Trạng thái ứng dụng**
+**Easy · Application state**
 
-Bài mở đầu đặt câu hỏi về nơi ứng dụng xác nhận tiến độ của người chơi. Khi một điều kiện nghiệp vụ phụ thuộc vào lịch sử thao tác, phía máy chủ cần sở hữu và xác thực trạng thái đó trước khi cấp quyền hoặc trả kết quả.
+The opening challenge asks where an application verifies a player's progress. When a business rule depends on the user's previous actions, the server should own and validate that state before granting access or returning the outcome.
 
 ## PorschePayday
 
-**Easy · Tìm kiếm và logic nghiệp vụ**
+**Easy · Search and business logic**
 
-Bài này chuyển sự chú ý từ từng request sang tính hợp lệ của cả quy trình. Những thuộc tính liên quan đến thanh toán và trạng thái giao dịch cần được kiểm tra cùng nhau để giữ các bất biến nghiệp vụ xuyên suốt các bước. Khi dữ liệu tìm kiếm được gửi vào cơ sở dữ liệu, truy vấn tham số hóa giúp giữ phần dữ liệu tách khỏi câu lệnh.
+This challenge shifts the focus from individual requests to the integrity of the entire workflow. Payment details and transaction status should be checked together so business rules hold at each step. When search input reaches a database, parameterized queries keep the input separate from the query itself.
 
 ## pika2
 
-**Medium · Phiên và phân quyền**
+**Medium · Sessions and authorization**
 
-Ứng dụng trong thử thách có giao diện đổi kích thước ảnh. Bài tập đặt phiên đăng nhập, dữ liệu đầu vào và quyết định phân quyền trong cùng một ngữ cảnh. Khi rà soát, cần phân biệt việc xác định danh tính với quyền thao tác trên từng đối tượng và kiểm tra chúng ở phía máy chủ.
+The challenge features an image resizing application. It brings session handling, user input, and authorization decisions together. When reviewing the application, distinguish who the user is from what that user can do with each object, and enforce both checks on the server.
 
-![Phần giới thiệu giao diện Trainer Lab trong thử thách pika2](../../assets/writeups/pika2-trainer-lab.png)
+![The Trainer Lab introduction in the pika2 challenge](../../assets/writeups/pika2-trainer-lab.png)
 
 ## Đan Các
 
-**Medium · Xử lý tệp**
+**Medium · File handling**
 
-Đầu vào dạng tệp đi qua nhiều lớp xử lý và có vòng đời riêng. Bài học là áp dụng ràng buộc về loại và kích thước tệp, cô lập nơi lưu trữ và duy trì cùng một chính sách truy cập khi tệp được đọc, lưu hoặc dọn dẹp.
+Uploaded files pass through several processing stages and have their own lifecycle. Apply file type and size restrictions, isolate storage, and enforce the same access policy when files are read, saved, or cleaned up.
 
 ## Ghost Admin
 
-**Medium · Kiểm soát truy cập**
+**Medium · Access control**
 
-Bài này tập trung vào ranh giới giữa người dùng thông thường và thao tác quản trị. Mọi thao tác nhạy cảm cần kiểm tra quyền tại điểm thực thi, kể cả khi một số chức năng đã bị ẩn trên giao diện.
+This challenge focuses on the boundary between regular users and administrative actions. Verify permissions where each sensitive action is performed, even when the interface hides that action from regular users.
 
 ## screening
 
-**Hard · Xử lý tham số**
+**Hard · Parameter handling**
 
-Điểm cần chú ý là cách ứng dụng phân biệt nguồn dữ liệu và ưu tiên các giá trị khi xử lý request. Khai báo rõ nguồn của từng trường, kiểm tra kiểu dữ liệu và dùng một giá trị chuẩn hóa nhất quán giúp các bước kiểm tra và xử lý có cùng cách hiểu.
+This challenge concerns how an application distinguishes input sources and prioritizes values when processing a request. Declare where each field comes from, validate its type, and use the same normalized value during validation and processing.
 
-## Bài học chung
+## Takeaways
 
-- Xác minh điều kiện nghiệp vụ và quyền truy cập tại nơi thực thi.
-- Chuẩn hóa dữ liệu ở ranh giới ứng dụng và dùng nhất quán trong quá trình xử lý.
-- Kiểm thử cả quy trình, nhất là khi có nhiều bước, nhiều nguồn dữ liệu hoặc nhiều quyền khác nhau.
+- Verify business rules and permissions at the point where the action is performed.
+- Normalize data at the application boundary and use the same values throughout processing.
+- Test the complete workflow when it spans multiple steps, input sources, or permission levels.

@@ -6,21 +6,22 @@ import { sitePath } from '../../lib/routes';
 
 <SiteLayout title={wangDefender.name} description={wangDefender.description}>
   <header class="page-heading">
-    <a class="quiet-link" href={sitePath('#projects')}><span aria-hidden="true">←</span> Projects</a>
-    <p class="meta-label">{wangDefender.award}</p>
+    <a class="text-link" href={sitePath('#projects')}><span aria-hidden="true">←</span> Projects</a>
+    <p class="pixel-label page-category">{wangDefender.award} · {wangDefender.competition}</p>
     <h1>{wangDefender.name}</h1>
     <p>{wangDefender.title}</p>
   </header>
-  <article class="prose article-copy project-copy">
-    <h2>Phạm vi đề tài</h2>
+  <article class="prose article-copy project-article">
+    <h2>Project scope</h2>
     <p>
-      WangDefender là đề tài về bảo mật mạng, tập trung vào giảm thiểu tấn công DDoS,
-      chống dò mật khẩu và hạn chế xâm nhập hệ thống.
+      WangDefender is a network security project focused on mitigating DDoS attacks,
+      defending against brute-force attempts, and reducing the risk of system intrusion.
     </p>
     <p>
-      Phạm vi còn bao gồm tối ưu vận hành, bảo vệ dữ liệu và sao lưu để hỗ trợ khôi phục khi có sự cố.
+      The project also covers system performance, data protection, and backups to
+      help restore operations after an incident.
     </p>
-    <h2>Ghi nhận</h2>
-    <p>Đề tài đạt Giải Ba tại VISEF 2025–2026.</p>
+    <h2>Recognition</h2>
+    <p>WangDefender won third place at {wangDefender.competition}.</p>
   </article>
 </SiteLayout>

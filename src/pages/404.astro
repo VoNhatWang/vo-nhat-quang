@@ -3,10 +3,10 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 import { sitePath } from '../lib/routes';
 ---
 
-<SiteLayout title="Không tìm thấy trang" noindex>
+<SiteLayout title="Page not found" noindex>
   <div class="page-heading">
-    <p class="meta-label">404</p>
-    <h1>Không tìm thấy trang</h1>
-    <a class="quiet-link" href={sitePath()}><span aria-hidden="true">←</span> Về trang chủ</a>
+    <p class="pixel-label page-category">404</p>
+    <h1>Page not found</h1>
+    <a class="text-link" href={sitePath()}><span aria-hidden="true">←</span> Back to home</a>
   </div>
 </SiteLayout>

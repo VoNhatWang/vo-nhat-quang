@@ -7,11 +7,11 @@ import { getWriteups } from '../../lib/writeups';
 const writeups = await getWriteups();
 ---
 
-<SiteLayout title="CTF Write-ups" description="Write-up và ghi chú rút ra từ các thử thách CTF về bảo mật web.">
+<SiteLayout title="CTF Write-ups" description="Write-ups and lessons from web security CTF challenges.">
   <div class="page-heading">
-    <a class="quiet-link" href={sitePath()}><span aria-hidden="true">←</span> Trang chủ</a>
+    <a class="text-link" href={sitePath()}><span aria-hidden="true">←</span> Home</a>
     <h1>CTF Write-ups</h1>
-    <p>Ghi chú từ các thử thách CTF về bảo mật web.</p>
+    <p>Notes and defensive lessons from web security CTF challenges.</p>
   </div>
   <WriteupList entries={writeups} />
 </SiteLayout>

@@ -44,6 +44,6 @@ repo. Giữ cấu hình này đồng nhất với URL thực tế để liên k�
 
 ## Tham khảo UI
 
-- [AstroPaper](https://astro.build/themes/details/astropaper/) — bố cục bài dài, theme và khả năng đọc.
-- [Altair](https://astro.build/themes/details/altair/) — homepage gọn và ưu tiên nội dung.
-- [Wannes Verwimp](https://wannesverwimp.com/) — đặt công bố bảo mật gần phần giới thiệu.
+[Patchstack](https://patchstack.com/) là tham chiếu cho typography sans-serif,
+điểm nhấn lime, bảng dữ liệu và chuyển động. Portfolio dùng Geist và Doto,
+cùng hai bảng màu trung tính. Nội dung website viết bằng tiếng Anh.

@@ -14,13 +14,16 @@ const { entries } = Astro.props;
     entries.map(({ id, data }) => (
       <li>
         <a class="entry-link" href={sitePath(`write-ups/${id}/`)}>
-          <span>
+          <span class="entry-main">
+            <span class="meta-label entry-category">{data.category}</span>
             <span class="entry-title">{data.title}</span>
             <span class="entry-description">{data.description}</span>
           </span>
           <span class="entry-tail">
-            <span class="meta-label">{data.category}{data.challengeCount && ` · ${data.challengeCount} thử thách`}</span>
-            <span class="entry-arrow" aria-hidden="true">→</span>
+            {data.challengeCount !== undefined && (
+              <span class="meta-label">{data.challengeCount} {data.challengeCount === 1 ? 'challenge' : 'challenges'}</span>
+            )}
+            <span class="entry-arrow arrow" aria-hidden="true">→</span>
           </span>
         </a>
       </li>

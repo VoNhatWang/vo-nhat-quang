@@ -12,7 +12,7 @@ const platforms = [
 ---
 
 <section class="platforms" aria-labelledby="platforms-title">
-  <h2 class="meta-label" id="platforms-title">Platforms</h2>
+  <h2 class="pixel-label" id="platforms-title">Platforms</h2>
   <ul class="platform-grid" role="list">
     {
       platforms.map(({ name, href }) => (
@@ -20,7 +20,7 @@ const platforms = [
           {href ? (
             <a class="platform-link" href={href}>
               <span>{name}</span>
-              <span class="platform-action" aria-hidden="true">{href.startsWith('mailto:') ? '→' : '↗'}</span>
+              <span class="arrow" aria-hidden="true">{href.startsWith('mailto:') ? '→' : '↗'}</span>
             </a>
           ) : (
             <>
@@ -28,14 +28,14 @@ const platforms = [
                 class="platform-link"
                 type="button"
                 data-discord={profile.discord}
-                aria-label={`Sao chép Discord ${profile.discord}`}
+                aria-label={`Copy Discord username ${profile.discord}`}
                 title={profile.discord}
                 hidden
               >
                 <span>{name}</span>
-                <span class="platform-action copy-mark" aria-hidden="true">⧉</span>
+                <span class="arrow" aria-hidden="true">⧉</span>
               </button>
-              <span class="platform-link" data-discord-fallback>Discord: {profile.discord}</span>
+              <span class="platform-link platform-fallback" data-discord-fallback>Discord: {profile.discord}</span>
             </>
           )}
         </li>
@@ -57,7 +57,7 @@ const platforms = [
       const handle = button.dataset.discord ?? '';
       try {
         await navigator.clipboard.writeText(handle);
-        status.textContent = `Đã sao chép ${handle}`;
+        status.textContent = `Copied ${handle}`;
       } catch {
         status.textContent = `Discord: ${handle}`;
       }
