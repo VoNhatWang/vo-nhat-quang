@@ -1,26 +1,32 @@
 ---
+import DiscordIcon from '../assets/icons/brand-discord.svg';
+import FacebookIcon from '../assets/icons/brand-facebook.svg';
+import GitHubIcon from '../assets/icons/brand-github.svg';
+import LinkedInIcon from '../assets/icons/brand-linkedin.svg';
+import MailIcon from '../assets/icons/mail.svg';
+import patchstackMark from '../assets/icons/patchstack.png';
 import { profile } from '../data/profile';
 
 const platforms = [
-  { name: 'GitHub', href: profile.github },
-  { name: 'Patchstack', href: profile.patchstack },
-  { name: 'LinkedIn', href: profile.linkedin },
-  { name: 'Email', href: `mailto:${profile.email}` },
+  { name: 'GitHub', href: profile.github, Icon: GitHubIcon },
+  { name: 'Patchstack', href: profile.patchstack, image: patchstackMark.src },
+  { name: 'LinkedIn', href: profile.linkedin, Icon: LinkedInIcon },
+  { name: 'Email', href: `mailto:${profile.email}`, Icon: MailIcon },
   { name: 'Discord' },
-  { name: 'Facebook', href: profile.facebook },
+  { name: 'Facebook', href: profile.facebook, Icon: FacebookIcon },
 ];
 ---
 
-<section class="platforms" aria-labelledby="platforms-title">
-  <h2 class="pixel-label" id="platforms-title">Platforms</h2>
-  <ul class="platform-grid" role="list">
+<nav class="platforms" aria-label="Platforms">
+  <ul class="platform-rail" role="list">
     {
-      platforms.map(({ name, href }) => (
+      platforms.map(({ name, href, Icon, image }) => (
         <li>
           {href ? (
-            <a class="platform-link" href={href}>
-              <span>{name}</span>
-              <span class="arrow" aria-hidden="true">{href.startsWith('mailto:') ? '→' : '↗'}</span>
+            <a class="platform-link" href={href} aria-label={name}>
+              {Icon && <Icon aria-hidden="true" focusable="false" />}
+              {image && <img src={image} width="19" height="19" alt="" />}
+              <span class="platform-tooltip" aria-hidden="true">{name}</span>
             </a>
           ) : (
             <>
@@ -29,13 +35,18 @@ const platforms = [
                 type="button"
                 data-discord={profile.discord}
                 aria-label={`Copy Discord username ${profile.discord}`}
-                title={profile.discord}
                 hidden
               >
-                <span>{name}</span>
-                <span class="arrow" aria-hidden="true">⧉</span>
+                <DiscordIcon aria-hidden="true" focusable="false" />
+                <span class="platform-tooltip" aria-hidden="true">Copy Discord</span>
               </button>
-              <span class="platform-link platform-fallback" data-discord-fallback>Discord: {profile.discord}</span>
+              <details class="platform-discord" data-discord-fallback>
+                <summary class="platform-link" aria-label="Show Discord username">
+                  <DiscordIcon aria-hidden="true" focusable="false" />
+                  <span class="platform-tooltip" aria-hidden="true">Discord</span>
+                </summary>
+                <span class="platform-discord-name">{profile.discord}</span>
+              </details>
             </>
           )}
         </li>
@@ -43,11 +54,11 @@ const platforms = [
     }
   </ul>
   <p class="platform-status" aria-live="polite" data-copy-status></p>
-</section>
+</nav>
 
 <script>
   const button = document.querySelector<HTMLButtonElement>('[data-discord]');
-  const fallback = document.querySelector<HTMLElement>('[data-discord-fallback]');
+  const fallback = document.querySelector<HTMLDetailsElement>('[data-discord-fallback]');
   const status = document.querySelector<HTMLElement>('[data-copy-status]');
 
   if (button && fallback && status && navigator.clipboard?.writeText) {

@@ -14,7 +14,7 @@ interface Props {
 }
 
 const { title, description = profile.description, noindex = false, fullWidth = false } = Astro.props;
-const pageTitle = title ? `${title} | ${profile.name}` : `${profile.name} — Web Security`;
+const pageTitle = title ? `${title} | ${profile.name}` : `${profile.name} (${profile.alias}) — Web Security`;
 const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin);
 ---
 
@@ -23,7 +23,8 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin);
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="light dark" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#111512" />
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex" />}
     {!noindex && <link rel="canonical" href={canonical} />}
@@ -34,35 +35,18 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin);
     <link rel="icon" href={sitePath('favicon.png')} type="image/png" />
     <link rel="sitemap" href={sitePath('sitemap-index.xml')} />
     <title>{pageTitle}</title>
-    <script is:inline>
-      try {
-        const theme = localStorage.getItem('portfolio-theme');
-        if (theme === 'light' || theme === 'dark') {
-          document.documentElement.dataset.theme = theme;
-        }
-      } catch {}
-    </script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to main content</a>
     <header class="site-header">
       <div class="site-wrap header-inner">
-        <a class="wordmark" href={sitePath()} aria-label="Võ Nhật Quang, home">
-          <span class="wordmark-mark" aria-hidden="true">VQ</span>
-          <span>{profile.handle}</span>
-        </a>
         <nav class="main-nav" aria-label="Main navigation">
+          <a href={sitePath()}>Home</a>
           <a href={sitePath('#cves')}>Research</a>
           <a href={sitePath('write-ups/')}>Write-ups</a>
-          <a href={sitePath('#projects')}>Projects</a>
+          <a href={sitePath('#achievements')}>Achievements</a>
         </nav>
-        <div class="header-actions">
-          <button class="theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false" hidden>
-            <span class="theme-day" aria-hidden="true">☼</span>
-            <span class="theme-night" aria-hidden="true">☾</span>
-          </button>
-          <a class="button button-primary header-contact" href={`mailto:${profile.email}`}>Contact <span class="arrow" aria-hidden="true">↗</span></a>
-        </div>
+        <a class="button button-primary header-contact" href={`mailto:${profile.email}`}>Contact <span class="arrow" aria-hidden="true">↗</span></a>
       </div>
     </header>
     <main id="main" class:list={['site-main', { 'site-wrap': !fullWidth }]}>
@@ -74,32 +58,5 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin);
         <a href={`mailto:${profile.email}`}>{profile.email}</a>
       </div>
     </footer>
-    <script>
-      const toggle = document.querySelector<HTMLButtonElement>('.theme-toggle');
-      const media = window.matchMedia('(prefers-color-scheme: dark)');
-
-      function isDark() {
-        const theme = document.documentElement.dataset.theme;
-        return theme ? theme === 'dark' : media.matches;
-      }
-
-      function syncThemeToggle() {
-        toggle?.setAttribute('aria-pressed', String(isDark()));
-      }
-
-      if (toggle) {
-        syncThemeToggle();
-        toggle.hidden = false;
-        media.addEventListener('change', syncThemeToggle);
-        toggle.addEventListener('click', () => {
-          const next = isDark() ? 'light' : 'dark';
-          document.documentElement.dataset.theme = next;
-          syncThemeToggle();
-          try {
-            localStorage.setItem('portfolio-theme', next);
-          } catch {}
-        });
-      }
-    </script>
   </body>
 </html>

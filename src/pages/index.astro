@@ -11,7 +11,7 @@ const writeups = await getWriteups();
 cves.sort((a, b) => b.cve.localeCompare(a.cve, undefined, { numeric: true }));
 certificates.sort((a, b) => b.issued.localeCompare(a.issued));
 
-const projectUrl = sitePath('projects/wangdefender/');
+const achievementUrl = sitePath('achievements/wangdefender/');
 ---
 
 <SiteLayout fullWidth>
@@ -20,18 +20,18 @@ const projectUrl = sitePath('projects/wangdefender/');
     <div class="site-wrap hero-inner">
       <p class="pixel-label hero-kicker"><span class="signal-dot" aria-hidden="true"></span> Web security</p>
       <h1 id="intro-title">{profile.name}</h1>
+      <p class="hero-alias">{profile.alias}</p>
       <p class="hero-role">{profile.role}</p>
       <p class="hero-description">{profile.description}</p>
       <div class="hero-actions">
         <a class="button button-primary" href={sitePath('write-ups/')}>Read write-ups <span class="arrow" aria-hidden="true">→</span></a>
         <a class="button button-secondary" href="#cves">View research <span class="arrow" aria-hidden="true">↓</span></a>
       </div>
+      <Platforms />
     </div>
   </section>
 
   <div class="site-wrap portfolio">
-    <Platforms />
-
     <section id="cves" class="portfolio-section" aria-labelledby="cves-title">
       <div class="section-heading">
         <h2 id="cves-title">Published CVEs</h2>
@@ -64,31 +64,21 @@ const projectUrl = sitePath('projects/wangdefender/');
     </section>
 
     <section id="projects" class="portfolio-section" aria-labelledby="projects-title">
-      <div class="section-heading"><h2 id="projects-title">Projects</h2></div>
-      <a class="project-feature" href={projectUrl}>
-        <div class="project-copy">
-          <span class="meta-label entry-category">Network security</span>
-          <h3>{wangDefender.name}</h3>
-          <p class="project-tagline">{wangDefender.title}</p>
-          <p>{wangDefender.description}</p>
-          <span class="text-link">View project <span class="arrow" aria-hidden="true">→</span></span>
-        </div>
-        <div class="project-diagram" aria-hidden="true">
-          <div class="diagram-label"><span class="signal-dot"></span> Defense layers</div>
-          <div class="diagram-layer"><span>Network</span><span>DDoS mitigation</span></div>
-          <div class="diagram-layer"><span>System</span><span>Intrusion prevention</span></div>
-          <div class="diagram-layer"><span>Data</span><span>Backup &amp; recovery</span></div>
-        </div>
-      </a>
+      <div class="section-heading">
+        <h2 id="projects-title">Projects</h2>
+        <a class="text-link" href={profile.github}>Browse GitHub <span class="arrow" aria-hidden="true">↗</span></a>
+      </div>
+      <div class="empty-state"><span class="state-mark" aria-hidden="true">—</span><p>No standalone projects listed yet.</p></div>
     </section>
 
     <section id="achievements" class="portfolio-section" aria-labelledby="achievements-title">
       <div class="section-heading"><h2 id="achievements-title">Achievements</h2></div>
-      <a class="award-feature" href={projectUrl}>
+      <a class="award-feature" href={achievementUrl}>
         <span class="award-rank" aria-hidden="true">3rd</span>
         <div>
           <h3>{wangDefender.competition}</h3>
-          <p>{wangDefender.award} for WangDefender</p>
+          <p>{wangDefender.award} · {wangDefender.name}</p>
+          <p class="award-description">{wangDefender.title}</p>
         </div>
         <span class="entry-arrow arrow" aria-hidden="true">→</span>
       </a>

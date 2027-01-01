@@ -1,6 +1,6 @@
 export const profile = {
   name: 'Võ Nhật Quang',
-  handle: 'VoNhatWang',
+  alias: 'Brutal',
   role: 'Security Researcher · Penetration Tester',
   description:
     'I focus on web application security. I study how vulnerabilities arise, practice penetration testing, and share what I learn through CTF write-ups and defensive projects.',

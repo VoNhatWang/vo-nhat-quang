@@ -26,8 +26,8 @@ Astro dùng đường dẫn gốc `/vo-nhat-quang/` ở cả dev và production.
 | CTF write-ups | Mỗi bài một file Markdown trong `src/content/writeups/` |
 | CVE công khai | `src/data/cves.json`, mỗi mục có `cve`, `title` và `url` |
 | Chứng chỉ | `src/data/certificates.json`, mỗi mục có `title`, `issuer`, `issued` và tùy chọn `url` |
-| Dự án WangDefender | `src/data/profile.ts` và `src/pages/projects/wangdefender.astro` |
-| Hệ màu sáng/tối | `src/styles/global.css` |
+| Thành tích WangDefender | `src/data/profile.ts` và `src/pages/achievements/wangdefender.astro` |
+| Bảng màu tối | `src/styles/global.css` |
 
 Đặt `issued` theo dạng `YYYY-MM-DD` để sắp xếp được theo thời gian. Với bài
 Markdown, tăng `order` để bài xuất hiện trước trong danh sách. Bài KCSC là bản
@@ -45,5 +45,7 @@ repo. Giữ cấu hình này đồng nhất với URL thực tế để liên k�
 ## Tham khảo UI
 
 [Patchstack](https://patchstack.com/) là tham chiếu cho typography sans-serif,
-điểm nhấn lime, bảng dữ liệu và chuyển động. Portfolio dùng Geist và Doto,
-cùng hai bảng màu trung tính. Nội dung website viết bằng tiếng Anh.
+bố cục và chuyển động. Portfolio dùng Geist, Doto, nền than pha rêu và điểm nhấn emerald.
+Nội dung website viết bằng tiếng Anh.
+
+Hàng Platforms dùng [Tabler Icons](https://tabler.io/icons) và [biểu tượng Patchstack](https://patchstack.com/favicon.png).

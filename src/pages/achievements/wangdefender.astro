@@ -6,12 +6,12 @@ import { sitePath } from '../../lib/routes';
 
 <SiteLayout title={wangDefender.name} description={wangDefender.description}>
   <header class="page-heading">
-    <a class="text-link" href={sitePath('#projects')}><span aria-hidden="true">←</span> Projects</a>
+    <a class="text-link" href={sitePath('#achievements')}><span aria-hidden="true">←</span> Achievements</a>
     <p class="pixel-label page-category">{wangDefender.award} · {wangDefender.competition}</p>
     <h1>{wangDefender.name}</h1>
     <p>{wangDefender.title}</p>
   </header>
-  <article class="prose article-copy project-article">
+  <article class="prose article-copy achievement-article">
     <h2>Project scope</h2>
     <p>
       WangDefender is a network security project focused on mitigating DDoS attacks,
