@@ -12,12 +12,39 @@ cves.sort((a, b) => b.cve.localeCompare(a.cve, undefined, { numeric: true }));
 certificates.sort((a, b) => b.issued.localeCompare(a.issued));
 
 const achievementUrl = sitePath('achievements/wangdefender/');
+const codeStreams = [
+  'const ready = true;',
+  '0x7f 0x1a 01001101',
+  'return input?.value;',
+  'if (state.ready) {}',
+  'log.info("ready");',
+  '101001 011010 001011',
+  'for (const item of queue)',
+  'let index = 0;',
+  'export { result };',
+  '0x42 0x2c 0xe3 0x08',
+  'await loadConfig();',
+  'const mode = "safe";',
+  '01101010 01001011',
+  'return result ?? null;',
+];
 ---
 
 <SiteLayout fullWidth>
   <section class="home-hero" id="about" aria-labelledby="intro-title">
     <div class="hero-atmosphere" aria-hidden="true"></div>
     <div class="hero-grid" aria-hidden="true"></div>
+    <div class="hero-code-rain" aria-hidden="true">
+      {codeStreams.map((stream, index) => (
+        <div class="hero-code-column" style={{
+          '--rain-left': `${3 + index * 7.15}%`,
+          '--rain-duration': `${13 + (index * 7) % 9}s`,
+          '--rain-delay': `-${2 + (index * 5) % 17}s`,
+        }}>
+          <span>{stream}</span>
+        </div>
+      ))}
+    </div>
     <div class="site-wrap hero-inner">
       <p class="pixel-label hero-kicker"><span class="signal-dot" aria-hidden="true"></span> Web Security</p>
       <h1 id="intro-title" class="hero-title"><span class="hero-title-frame"><span class="hero-title-text">{profile.name}</span></span></h1>
@@ -130,17 +157,15 @@ const achievementUrl = sitePath('achievements/wangdefender/');
     const observer = new IntersectionObserver((entries) => {
       for (const entry of entries) {
         if (!entry.isIntersecting) continue;
+        entry.target.classList.remove('reveal-pending');
         observer.unobserve(entry.target);
-        if (!motion.matches) continue;
-        entry.target.animate(
-          [{ opacity: 0.6, translate: '0 10px' }, { opacity: 1, translate: '0 0' }],
-          { duration: 490, easing: 'cubic-bezier(.22, .68, .28, 1)' },
-        );
       }
-    }, { rootMargin: '0px 0px -9% 0px', threshold: 0.08 });
+    }, { rootMargin: '0px 0px -5% 0px', threshold: 0.04 });
 
     for (const section of document.querySelectorAll('[data-reveal]')) {
-      if (section.getBoundingClientRect().top >= window.innerHeight * 0.9) observer.observe(section);
+      if (section.getBoundingClientRect().top < window.innerHeight) continue;
+      section.classList.add('reveal-pending');
+      observer.observe(section);
     }
   }
 </script>

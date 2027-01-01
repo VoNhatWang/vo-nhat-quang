@@ -15,7 +15,7 @@ interface Props {
 }
 
 const { title, description = profile.description, noindex = false, fullWidth = false } = Astro.props;
-const pageTitle = title ? `${title} | ${profile.name}` : `${profile.name} (${profile.alias}) — Web Security`;
+const pageTitle = title ? `${title} | ${profile.name}` : `${profile.name} | ${profile.alias}`;
 const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin);
 ---
 
@@ -33,7 +33,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin);
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <link rel="icon" href={sitePath('favicon.png')} type="image/png" />
+    <link rel="icon" href={sitePath('favicon.svg')} type="image/svg+xml" sizes="any" />
     <link rel="sitemap" href={sitePath('sitemap-index.xml')} />
     <title>{pageTitle}</title>
   </head>
