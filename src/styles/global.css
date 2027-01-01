@@ -12,11 +12,11 @@
   --muted: #beb1b5;
   --border: #43363a;
   --grid: #33282b;
-  --accent-text: #ffada8;
-  --focus: #ffada8;
-  --accent-fill: #fa938c;
-  --accent-hover: #ffaaa3;
-  --accent-ink: #281317;
+  --accent-text: #c6827d;
+  --focus: var(--accent-text);
+  --accent-fill: #a34c49;
+  --accent-hover: #ad5550;
+  --accent-ink: #fff5f2;
   --sans: "Geist Variable", system-ui, sans-serif;
   --mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
 }
@@ -167,7 +167,12 @@ button {
   width: min(48rem, 83vw);
   height: 75%;
   border-radius: 50%;
-  background: radial-gradient(ellipse, #b54f5320, #70333814 37%, transparent 72%);
+  background: radial-gradient(
+    ellipse,
+    color-mix(in srgb, var(--accent-fill) 12%, transparent),
+    color-mix(in srgb, var(--accent-fill) 6%, transparent) 37%,
+    transparent 72%
+  );
   content: "";
 }
 
@@ -688,7 +693,7 @@ button {
     position: absolute;
     inset: 0;
     pointer-events: none;
-    background: linear-gradient(180deg, transparent 96%, #ffada890 98%, transparent 99.6%);
+    background: linear-gradient(180deg, transparent 96%, color-mix(in srgb, var(--accent-text) 46%, transparent) 98%, transparent 99.6%);
     content: "";
     animation: title-sweep 780ms cubic-bezier(.22, .62, .3, 1) both;
   }
