@@ -27,6 +27,16 @@ const codeStreams = [
   'const mode = "safe";',
   '01101010 01001011',
   'return result ?? null;',
+  'const port = 443;',
+  '110010 001101 101100',
+  'cache.set(key, value);',
+  'node.status === "ok"',
+  '0x2f 0x3a 0x7b 0x01',
+  'await queue.next();',
+  'const active = true;',
+  '10110110 01000101',
+  'return state.version;',
+  'items.map(read);',
 ];
 ---
 
@@ -37,9 +47,9 @@ const codeStreams = [
     <div class="hero-code-rain" aria-hidden="true">
       {codeStreams.map((stream, index) => (
         <div class="hero-code-column" style={{
-          '--rain-left': `${3 + index * 7.15}%`,
-          '--rain-duration': `${13 + (index * 7) % 9}s`,
-          '--rain-delay': `-${2 + (index * 5) % 17}s`,
+          '--rain-left': `${3 + (94 * index) / (codeStreams.length - 1)}%`,
+          '--rain-duration': `${7 + (index * 7) % 5}s`,
+          '--rain-delay': `-${1 + (index * 4) % 11}s`,
         }}>
           <span>{stream}</span>
         </div>
