@@ -436,14 +436,6 @@ button {
 
 .entry-link { grid-template-columns: minmax(0, 1fr) auto; }
 
-.skills-grid {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
-  align-items: start;
-}
-
-.skills-grid dt { font-weight: 600; }
-.skills-grid dd { margin-top: .25rem; }
-
 .entry-main { min-width: 0; overflow-wrap: anywhere; }
 
 .entry-title {
