@@ -11,7 +11,6 @@ const writeups = await getWriteups();
 cves.sort((a, b) => b.cve.localeCompare(a.cve, undefined, { numeric: true }));
 certificates.sort((a, b) => b.issued.localeCompare(a.issued));
 
-const achievementUrl = sitePath('achievements/wangdefender/');
 const codeStreams = [
   'const ready = true;',
   '0x7f 0x1a 01001101',
@@ -112,6 +111,15 @@ const codeColumns = Array.from({ length: 64 }, (_, index) => codeStreams[index %
       <div class="section-heading"><h2 id="projects-title">Projects</h2></div>
       <ul class="entry-list" role="list">
         <li>
+          <article class="entry-panel">
+            <div class="entry-main">
+              <p class="meta-label entry-category">Private project · Network security</p>
+              <h3 class="entry-title">{wangDefender.name}</h3>
+              <p class="entry-description">{wangDefender.summary}</p>
+            </div>
+          </article>
+        </li>
+        <li>
           <a class="entry-link" href={`${profile.github}/portfolio`}>
             <span class="entry-main">
               <span class="entry-title">Portfolio</span>
@@ -128,14 +136,13 @@ const codeColumns = Array.from({ length: 64 }, (_, index) => codeStreams[index %
 
     <section id="achievements" class="portfolio-section" data-reveal aria-labelledby="achievements-title">
       <div class="section-heading"><h2 id="achievements-title">Achievements</h2></div>
-      <a class="award-feature" href={achievementUrl}>
+      <div class="award-feature">
         <span class="award-rank" aria-hidden="true">3rd</span>
         <div>
           <h3>{wangDefender.competition}</h3>
           <p><span class="sr-only">{wangDefender.award} · </span>{wangDefender.name} - {wangDefender.title}</p>
         </div>
-        <span class="entry-arrow arrow" aria-hidden="true">→</span>
-      </a>
+      </div>
     </section>
 
     <section id="certificates" class="portfolio-section" data-reveal aria-labelledby="certificates-title">

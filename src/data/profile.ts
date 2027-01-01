@@ -17,6 +17,8 @@ export const wangDefender = {
   title: 'Unified Security Architecture for the Digital Age',
   description:
     'A network security project focused on DDoS mitigation, brute-force protection, intrusion prevention, system performance, and data backup.',
+  summary:
+    'A unified security platform combining XDP-based adaptive DDoS mitigation, AES-256-GCM encrypted backups, and automated Linux performance tuning. Third place at VISEF 2025–2026.',
   competition: 'VISEF 2025–2026',
   award: 'Third place',
 };

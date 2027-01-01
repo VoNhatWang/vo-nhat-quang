@@ -9,7 +9,10 @@ export default defineConfig({
   site: 'https://vonhatwang.github.io',
   base,
   output: 'static',
-  redirects: { '/projects/wangdefender': `${base}/achievements/wangdefender/` },
+  redirects: {
+    '/projects/wangdefender': `${base}/#projects`,
+    '/achievements/wangdefender': `${base}/#achievements`,
+  },
   markdown: {
     processor: satteri({
       features: {

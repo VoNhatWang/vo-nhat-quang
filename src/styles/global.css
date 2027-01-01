@@ -450,7 +450,7 @@ button {
 }
 
 .entry-link:hover,
-.award-feature:hover {
+a.award-feature:hover {
   border-color: var(--muted);
   background: var(--surface-hover);
 }
@@ -499,7 +499,7 @@ button {
 }
 
 .award-feature {
-  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-columns: auto minmax(0, 1fr);
   column-gap: clamp(.75rem, 2.4vw, 1.25rem);
   padding: clamp(.75rem, 1.8vw, 1rem);
 }
@@ -627,6 +627,13 @@ button {
   height: auto;
   border: 1px solid var(--border);
   border-radius: .55rem;
+  cursor: zoom-in;
+  transition: border-color 160ms ease, opacity 160ms ease;
+}
+
+.article-copy img:hover {
+  border-color: var(--muted);
+  opacity: .92;
 }
 
 .article-copy table {
@@ -645,12 +652,65 @@ button {
   accent-color: var(--accent-fill);
 }
 
-.achievement-article {
-  border-top: 1px solid var(--border);
-  padding-top: 1.6rem;
+html.lightbox-open { overflow: hidden; }
+
+.image-lightbox {
+  max-width: 94vw;
+  max-height: 92vh;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  overflow: visible;
 }
 
-.achievement-article h2:first-child { margin-top: 0; }
+.image-lightbox::backdrop {
+  background: rgba(3, 5, 4, .88);
+  backdrop-filter: blur(4px);
+}
+
+.image-lightbox-frame {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: fit-content;
+  max-width: 94vw;
+}
+
+.image-lightbox-image {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 94vw;
+  max-height: 88vh;
+  border: 1px solid var(--border);
+  border-radius: .55rem;
+  background: var(--canvas);
+}
+
+.image-lightbox-close {
+  position: absolute;
+  top: .6rem;
+  right: .6rem;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--border);
+  border-radius: .4rem;
+  background: var(--raised);
+  color: var(--ink);
+  font-size: 1.65rem;
+  line-height: 1;
+  box-shadow: 0 .35rem 1rem rgba(0, 0, 0, .35);
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.image-lightbox-close:hover,
+.image-lightbox-close:focus-visible {
+  background: var(--surface-hover);
+  color: var(--accent-text);
+}
 
 .site-footer {
   border-top: 1px solid var(--border);
