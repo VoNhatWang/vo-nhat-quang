@@ -45,7 +45,7 @@ repo. Giữ cấu hình này đồng nhất với URL thực tế để liên k�
 ## Tham khảo UI
 
 [Patchstack](https://patchstack.com/) là tham chiếu cho typography sans-serif,
-bố cục và chuyển động. Portfolio dùng Geist, Doto, nền than pha đỏ và điểm nhấn đỏ gạch trầm.
+bố cục và chuyển động. Portfolio dùng Geist, Doto, nền than pha đỏ và điểm nhấn đỏ tươi dịu.
 Nội dung website viết bằng tiếng Anh.
 
 Hàng Platforms dùng [Tabler Icons](https://tabler.io/icons) và [biểu tượng Patchstack](https://patchstack.com/favicon.png).

@@ -12,11 +12,10 @@
   --muted: #beb1b5;
   --border: #43363a;
   --grid: #33282b;
-  --accent-text: #c6827d;
+  --accent-text: #f47870;
   --focus: var(--accent-text);
-  --accent-fill: #a34c49;
-  --accent-hover: #ad5550;
-  --accent-ink: #fff5f2;
+  --accent-fill: #e45f58;
+  --accent-ink: #221314;
   --sans: "Geist Variable", system-ui, sans-serif;
   --mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
 }
@@ -113,38 +112,6 @@ button {
   text-underline-offset: .24em;
 }
 
-.button {
-  display: inline-flex;
-  min-height: 3rem;
-  align-items: center;
-  justify-content: center;
-  gap: .7rem;
-  border: 1px solid transparent;
-  border-radius: .35rem;
-  padding: .55rem .95rem;
-  font-size: .93rem;
-  font-weight: 570;
-  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
-}
-
-.button-primary {
-  background: var(--accent-fill);
-  color: var(--accent-ink);
-}
-
-.button-primary:hover { background: var(--accent-hover); }
-
-.button-secondary {
-  border-color: var(--border);
-  background: var(--surface);
-  color: var(--ink);
-}
-
-.button-secondary:hover {
-  border-color: var(--muted);
-  background: var(--surface-hover);
-}
-
 .home-hero {
   position: relative;
   isolation: isolate;
@@ -169,8 +136,8 @@ button {
   border-radius: 50%;
   background: radial-gradient(
     ellipse,
-    color-mix(in srgb, var(--accent-fill) 12%, transparent),
-    color-mix(in srgb, var(--accent-fill) 6%, transparent) 37%,
+    color-mix(in srgb, var(--accent-fill) 9%, transparent),
+    color-mix(in srgb, var(--accent-fill) 4.5%, transparent) 37%,
     transparent 72%
   );
   content: "";
@@ -280,14 +247,6 @@ button {
   color: var(--body);
   font-size: clamp(1rem, 1.6vw, 1.125rem);
   text-wrap: pretty;
-}
-
-.hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: .65rem;
-  margin-top: 1.3rem;
 }
 
 .arrow { transition: translate 160ms ease; }
@@ -693,7 +652,7 @@ button {
     position: absolute;
     inset: 0;
     pointer-events: none;
-    background: linear-gradient(180deg, transparent 96%, color-mix(in srgb, var(--accent-text) 46%, transparent) 98%, transparent 99.6%);
+    background: linear-gradient(180deg, transparent 96%, color-mix(in srgb, var(--accent-text) 40%, transparent) 98%, transparent 99.6%);
     content: "";
     animation: title-sweep 780ms cubic-bezier(.22, .62, .3, 1) both;
   }
@@ -701,8 +660,7 @@ button {
   .hero-alias { animation-delay: 160ms; }
   .hero-role { animation-delay: 175ms; }
   .hero-description { animation-delay: 200ms; }
-  .hero-actions { animation-delay: 225ms; }
-  .platforms { animation-delay: 260ms; }
+  .platforms { animation-delay: 225ms; }
 
   .hero-atmosphere::before { animation: atmosphere-settle 3.9s ease-out both; }
   .hero-atmosphere::after { animation: atmosphere-settle 3.4s .18s ease-out both; }
@@ -777,7 +735,6 @@ button {
 }
 
 @media (max-width: 23rem) {
-  .hero-actions .button { padding-inline: .7rem; font-size: .87rem; gap: .35rem; }
   .award-feature .entry-arrow { width: 1.95rem; height: 1.95rem; }
 }
 
