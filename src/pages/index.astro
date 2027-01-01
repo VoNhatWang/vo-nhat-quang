@@ -38,6 +38,7 @@ const codeStreams = [
   'items.map(read);',
 ];
 const codeColumns = Array.from({ length: 64 }, (_, index) => codeStreams[index % codeStreams.length]);
+const nameCharacters = Array.from(profile.name);
 ---
 
 <SiteLayout fullWidth>
@@ -57,7 +58,26 @@ const codeColumns = Array.from({ length: 64 }, (_, index) => codeStreams[index %
     </div>
     <div class="site-wrap hero-inner">
       <p class="pixel-label hero-kicker"><span class="signal-dot" aria-hidden="true"></span> Web Security</p>
-      <h1 id="intro-title" class="hero-title"><span class="hero-title-frame"><span class="hero-title-text">{profile.name}</span></span></h1>
+      <h1 id="intro-title" class="hero-title" aria-label={profile.name}>
+        <span class="hero-title-frame" aria-hidden="true">
+          <span class="hero-title-text" data-magic-title>
+            {nameCharacters.map((character) => character === ' ' ? (
+              <span class="magic-char magic-char-space"><span class="magic-char-target">&nbsp;</span></span>
+            ) : (
+              <span class="magic-char is-scrambling">
+                <span class="magic-char-target">{character}</span>
+                <span class="magic-char-scramble">#</span>
+              </span>
+            ))}
+          </span>
+        </span>
+      </h1>
+      <noscript>
+        <style>
+          [data-magic-title] .magic-char-target { opacity: 1 !important; }
+          [data-magic-title] .magic-char-scramble { display: none !important; }
+        </style>
+      </noscript>
       <p class="hero-alias">{profile.alias}</p>
       <p class="hero-role">{profile.role}</p>
       <p class="hero-description">{profile.description}</p>
@@ -172,6 +192,51 @@ const codeColumns = Array.from({ length: 64 }, (_, index) => codeStreams[index %
 </SiteLayout>
 
 <script>
+  const magicTitle = document.querySelector<HTMLElement>('[data-magic-title]');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  if (magicTitle && !reducedMotion.matches) {
+    const chars = Array.from(magicTitle.querySelectorAll<HTMLElement>('.magic-char:not(.magic-char-space)'));
+    const scrambleEls = chars.map((char) => char.querySelector<HTMLElement>('.magic-char-scramble'));
+    const glyphs = '0123456789#%&*+<>/\\=?XKNV';
+    const baseDelay = 180;
+    const stagger = 62;
+    const lockTimes = chars.map((_, index) => baseDelay + index * stagger);
+    const start = performance.now();
+    let lastStep = -1;
+
+    const tick = (now: number) => {
+      const elapsed = now - start;
+      const step = Math.floor(elapsed / 55);
+
+      if (step !== lastStep) {
+        lastStep = step;
+        for (let i = 0; i < chars.length; i++) {
+          if (elapsed >= lockTimes[i]) continue;
+          const scramble = scrambleEls[i];
+          if (scramble) scramble.textContent = glyphs[(step + i * 4) % glyphs.length];
+        }
+      }
+
+      let allLocked = true;
+      for (let i = 0; i < chars.length; i++) {
+        if (elapsed >= lockTimes[i]) {
+          if (!chars[i].classList.contains('is-locked')) {
+            chars[i].classList.remove('is-scrambling');
+            chars[i].classList.add('is-locked');
+            if (scrambleEls[i]) scrambleEls[i]!.textContent = '';
+          }
+        } else {
+          allLocked = false;
+        }
+      }
+
+      if (!allLocked) requestAnimationFrame(tick);
+    };
+
+    requestAnimationFrame(tick);
+  }
+
   const motion = window.matchMedia('(prefers-reduced-motion: no-preference)');
 
   if (motion.matches && 'IntersectionObserver' in window) {
