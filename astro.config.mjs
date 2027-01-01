@@ -10,7 +10,6 @@ export default defineConfig({
   base,
   output: 'static',
   redirects: {
-    '/projects/wangdefender': `${base}/#projects`,
     '/achievements/wangdefender': `${base}/#achievements`,
   },
   markdown: {

@@ -1,0 +1,105 @@
+---
+import { wangDefender } from '../../data/profile';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { sitePath } from '../../lib/routes';
+---
+
+<SiteLayout title={wangDefender.name} description={wangDefender.description}>
+  <header class="page-heading">
+    <a class="text-link" href={sitePath('#projects')}><span aria-hidden="true">←</span> Projects</a>
+    <p class="pixel-label page-category">Private project · Network security</p>
+    <h1>{wangDefender.name}</h1>
+    <p>{wangDefender.title}</p>
+  </header>
+
+  <article class="prose article-copy project-article">
+    <p>
+      WangDefender is a unified security architecture that brings network defense, data protection,
+      and system performance into a single closed-loop platform. The source code and full technical
+      report are kept private.
+    </p>
+
+    <h2>Architecture</h2>
+    <p>
+      The system is built around three coordinated pillars that share data and respond together
+      instead of operating as separate tools.
+    </p>
+
+    <h3>NetShield — adaptive network defense</h3>
+    <p>
+      NetShield monitors and defends the network across multiple layers of the Linux TCP/IP stack.
+      XDP processes packets at the driver level, iptables and ipset handle large rule sets, and a
+      userspace analyzer stores traffic characteristics in SQLite. Its XDS component
+      (XDP Dynamic Synthesizer) analyzes attack features and generates and compiles XDP rules
+      just-in-time, allowing the defense to adapt without relying only on static rules. A Java
+      monitor provides continuous supervision, alerts, and automatic activation.
+    </p>
+
+    <h3>CipherShield — encryption and backup</h3>
+    <p>
+      CipherShield is a Java-based data-protection component using AES-256-GCM for authenticated
+      encryption, HMAC-SHA-512 for file-level integrity verification, and Argon2 for key
+      protection. It also provides automated backups so data can be restored after an incident.
+    </p>
+
+    <h3>TurboBoost — performance optimization</h3>
+    <p>
+      TurboBoost monitors CPU, RAM, and I/O in real time with OSHI and automatically tunes the
+      system for stability under load. It adjusts kernel parameters through sysctl groups
+      (System Core, Virtual Memory, File System, and Network Stack, including TCP BBR), sets the
+      CPU governor to Performance, and optimizes NIC settings such as ring buffers, queues,
+      RSS/RPS/XPS steering, interrupt coalescing, IRQ affinity, NAPI, and GRO/LRO.
+    </p>
+
+    <h3>Control dashboard</h3>
+    <p>
+      A web dashboard built with Next.js, React, TypeScript, Tailwind CSS, WebSocket, Axios,
+      Leaflet, and Chart.js gives administrators live system status, configuration controls,
+      attack-source mapping, and dynamic charts.
+    </p>
+
+    <h2>Results</h2>
+    <p>
+      WangDefender was tested on physical servers in Singapore and Vietnam against real traffic
+      rather than only simulations.
+    </p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Metric</th>
+          <th>Before</th>
+          <th>After</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Traffic under DDoS</td>
+          <td>133,971 PPS</td>
+          <td>4,068 PPS (−96.96%)</td>
+        </tr>
+        <tr>
+          <td>Bandwidth usage</td>
+          <td>927.89 Mbps</td>
+          <td>4.05 Mbps (−99.56%)</td>
+        </tr>
+        <tr>
+          <td>CPU usage under load</td>
+          <td>Above 90%</td>
+          <td>Stable below 15%</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>
+      Encryption and decryption of a 1 GB file took 5.82 seconds and 5.32 seconds respectively,
+      while maintaining data integrity.
+    </p>
+
+    <h2>Recognition</h2>
+    <p>
+      WangDefender won third place at {wangDefender.competition}. It is a private project and its
+      source code is not publicly available.
+    </p>
+  </article>
+</SiteLayout>

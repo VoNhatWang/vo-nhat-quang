@@ -652,6 +652,13 @@ a.award-feature:hover {
   accent-color: var(--accent-fill);
 }
 
+.project-article {
+  border-top: 1px solid var(--border);
+  padding-top: 1.6rem;
+}
+
+.project-article h2:first-child { margin-top: 0; }
+
 html.lightbox-open { overflow: hidden; }
 
 .image-lightbox {

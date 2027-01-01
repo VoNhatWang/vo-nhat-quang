@@ -72,7 +72,7 @@ const codeColumns = Array.from({ length: 64 }, (_, index) => codeStreams[index %
         <div class="entry-main">
           <p class="meta-label entry-category">Co-Founder &amp; Server Manager</p>
           <h3 class="entry-title">AZMC.VN</h3>
-          <p class="entry-description">Co-founded <strong>AZMC.VN</strong> and managed its website and Minecraft server, supporting <strong>200 concurrent players</strong> while also using WangDefender to strengthen server defenses.</p>
+          <p class="entry-description">Co-founded <strong>AZMC.VN</strong> and managed its website and Minecraft server, supporting <strong>200 concurrent players</strong> while also using <strong>WangDefender</strong> to strengthen server defenses.</p>
         </div>
       </article>
     </section>
@@ -111,13 +111,16 @@ const codeColumns = Array.from({ length: 64 }, (_, index) => codeStreams[index %
       <div class="section-heading"><h2 id="projects-title">Projects</h2></div>
       <ul class="entry-list" role="list">
         <li>
-          <article class="entry-panel">
-            <div class="entry-main">
-              <p class="meta-label entry-category">Private project · Network security</p>
-              <h3 class="entry-title">{wangDefender.name}</h3>
-              <p class="entry-description">{wangDefender.summary}</p>
-            </div>
-          </article>
+          <a class="entry-link" href={sitePath('projects/wangdefender/')}>
+            <span class="entry-main">
+              <span class="entry-title">{wangDefender.name}</span>
+              <span class="entry-description">{wangDefender.summary}</span>
+            </span>
+            <span class="entry-tail">
+              <span class="meta-label">Overview</span>
+              <span class="entry-arrow arrow" aria-hidden="true">→</span>
+            </span>
+          </a>
         </li>
         <li>
           <a class="entry-link" href={`${profile.github}/portfolio`}>
@@ -140,7 +143,7 @@ const codeColumns = Array.from({ length: 64 }, (_, index) => codeStreams[index %
         <span class="award-rank" aria-hidden="true">3rd</span>
         <div>
           <h3>{wangDefender.competition}</h3>
-          <p><span class="sr-only">{wangDefender.award} · </span>{wangDefender.name} - {wangDefender.title}</p>
+          <p><span class="sr-only">{wangDefender.award} · </span>Project: {wangDefender.name} - {wangDefender.title}.</p>
         </div>
       </div>
     </section>
