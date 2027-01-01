@@ -1,9 +1,9 @@
 export const profile = {
   name: 'Võ Nhật Quang',
   alias: 'Brutal',
-  role: 'Security Researcher · Penetration Tester',
+  role: 'Security Researcher · Penetration Tester · CTFer Web Exploitation',
   description:
-    'I focus on web application security. I study how vulnerabilities arise, practice penetration testing, and share what I learn through CTF write-ups and defensive projects.',
+    'I focus on web application security. I study how vulnerabilities arise, practice penetration testing, and share what I learn through CTF write-ups and projects.',
   email: 'nhatwangcyber@gmail.com',
   discord: 'quagmire_gentleman',
   github: 'https://github.com/VoNhatWang',
