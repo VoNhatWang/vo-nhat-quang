@@ -29,14 +29,6 @@ const achievementUrl = sitePath('achievements/wangdefender/');
   </section>
 
   <div class="site-wrap portfolio">
-    <section id="write-ups" class="portfolio-section" data-reveal aria-labelledby="writeups-title">
-      <div class="section-heading">
-        <h2 id="writeups-title">CTF Write-ups</h2>
-        <a class="text-link" href={sitePath('write-ups/')}>All write-ups <span class="arrow" aria-hidden="true">→</span></a>
-      </div>
-      <WriteupList entries={writeups.slice(0, 4)} />
-    </section>
-
     <section id="experience" class="portfolio-section" data-reveal aria-labelledby="experience-title">
       <div class="section-heading"><h2 id="experience-title">Experience</h2></div>
       <article class="entry-panel">
@@ -46,36 +38,6 @@ const achievementUrl = sitePath('achievements/wangdefender/');
           <p class="entry-description">Co-founded AZMC.VN and managed its website and Minecraft server, supporting <strong>200 concurrent players</strong> while also using WangDefender to strengthen server defenses.</p>
         </div>
       </article>
-    </section>
-
-    <section id="achievements" class="portfolio-section" data-reveal aria-labelledby="achievements-title">
-      <div class="section-heading"><h2 id="achievements-title">Achievements</h2></div>
-      <a class="award-feature" href={achievementUrl}>
-        <span class="award-rank" aria-hidden="true">3rd</span>
-        <div>
-          <h3>{wangDefender.competition}</h3>
-          <p><span class="sr-only">{wangDefender.award} · </span>{wangDefender.name} - {wangDefender.title}</p>
-        </div>
-        <span class="entry-arrow arrow" aria-hidden="true">→</span>
-      </a>
-    </section>
-
-    <section id="projects" class="portfolio-section" data-reveal aria-labelledby="projects-title">
-      <div class="section-heading"><h2 id="projects-title">Projects</h2></div>
-      <ul class="entry-list" role="list">
-        <li>
-          <a class="entry-link" href={`${profile.github}/portfolio`}>
-            <span class="entry-main">
-              <span class="entry-title">Portfolio</span>
-              <span class="entry-description">A static portfolio built with Astro, TypeScript, and Tailwind CSS.</span>
-            </span>
-            <span class="entry-tail">
-              <span class="meta-label">GitHub</span>
-              <span class="entry-arrow arrow" aria-hidden="true">↗</span>
-            </span>
-          </a>
-        </li>
-      </ul>
     </section>
 
     <section id="cves" class="portfolio-section" data-reveal aria-labelledby="cves-title">
@@ -98,6 +60,44 @@ const achievementUrl = sitePath('achievements/wangdefender/');
           <div class="empty-state"><span class="state-mark" aria-hidden="true">—</span><p>No published CVEs listed yet.</p></div>
         )
       }
+    </section>
+
+    <section id="write-ups" class="portfolio-section" data-reveal aria-labelledby="writeups-title">
+      <div class="section-heading">
+        <h2 id="writeups-title">CTF Write-ups</h2>
+        <a class="text-link" href={sitePath('write-ups/')}>All write-ups <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+      <WriteupList entries={writeups.slice(0, 4)} />
+    </section>
+
+    <section id="projects" class="portfolio-section" data-reveal aria-labelledby="projects-title">
+      <div class="section-heading"><h2 id="projects-title">Projects</h2></div>
+      <ul class="entry-list" role="list">
+        <li>
+          <a class="entry-link" href={`${profile.github}/portfolio`}>
+            <span class="entry-main">
+              <span class="entry-title">Portfolio</span>
+              <span class="entry-description">A static portfolio built with Astro, TypeScript, and Tailwind CSS.</span>
+            </span>
+            <span class="entry-tail">
+              <span class="meta-label">GitHub</span>
+              <span class="entry-arrow arrow" aria-hidden="true">↗</span>
+            </span>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <section id="achievements" class="portfolio-section" data-reveal aria-labelledby="achievements-title">
+      <div class="section-heading"><h2 id="achievements-title">Achievements</h2></div>
+      <a class="award-feature" href={achievementUrl}>
+        <span class="award-rank" aria-hidden="true">3rd</span>
+        <div>
+          <h3>{wangDefender.competition}</h3>
+          <p><span class="sr-only">{wangDefender.award} · </span>{wangDefender.name} - {wangDefender.title}</p>
+        </div>
+        <span class="entry-arrow arrow" aria-hidden="true">→</span>
+      </a>
     </section>
 
     <section id="certificates" class="portfolio-section" data-reveal aria-labelledby="certificates-title">
