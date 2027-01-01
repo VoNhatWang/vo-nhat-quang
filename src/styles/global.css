@@ -411,6 +411,7 @@ button {
 }
 
 .entry-link,
+.experience-entry,
 .award-feature {
   display: grid;
   align-items: center;
@@ -428,10 +429,12 @@ button {
   background: var(--surface-hover);
 }
 
-.entry-link {
-  grid-template-columns: minmax(0, 1fr) auto;
+.entry-link,
+.experience-entry {
   padding: clamp(1rem, 2.4vw, 1.38rem);
 }
+
+.entry-link { grid-template-columns: minmax(0, 1fr) auto; }
 
 .entry-main { min-width: 0; overflow-wrap: anywhere; }
 
@@ -742,6 +745,6 @@ button {
 
 
 @media (max-width: 21rem) {
-  .main-nav { column-gap: .34rem; font-size: .76rem; }
+  .main-nav { column-gap: .25rem; font-size: .76rem; }
   .hero-role { font-size: 1rem; }
 }
