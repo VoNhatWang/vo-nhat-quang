@@ -1,0 +1,26 @@
+---
+import { wangDefender } from '../../data/profile';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { sitePath } from '../../lib/routes';
+---
+
+<SiteLayout title={wangDefender.name} description={wangDefender.description}>
+  <header class="page-heading">
+    <a class="quiet-link" href={sitePath('#projects')}><span aria-hidden="true">←</span> Projects</a>
+    <p class="meta-label">{wangDefender.award}</p>
+    <h1>{wangDefender.name}</h1>
+    <p>{wangDefender.title}</p>
+  </header>
+  <article class="prose article-copy project-copy">
+    <h2>Phạm vi đề tài</h2>
+    <p>
+      WangDefender là đề tài về bảo mật mạng, tập trung vào giảm thiểu tấn công DDoS,
+      chống dò mật khẩu và hạn chế xâm nhập hệ thống.
+    </p>
+    <p>
+      Phạm vi còn bao gồm tối ưu vận hành, bảo vệ dữ liệu và sao lưu để hỗ trợ khôi phục khi có sự cố.
+    </p>
+    <h2>Ghi nhận</h2>
+    <p>Đề tài đạt Giải Ba tại VISEF 2025–2026.</p>
+  </article>
+</SiteLayout>

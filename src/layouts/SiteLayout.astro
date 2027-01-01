@@ -1,0 +1,100 @@
+---
+import '@fontsource-variable/newsreader';
+import '../styles/global.css';
+
+import { profile } from '../data/profile';
+import { sitePath } from '../lib/routes';
+
+interface Props {
+  title?: string;
+  description?: string;
+  noindex?: boolean;
+}
+
+const { title, description = profile.description, noindex = false } = Astro.props;
+const pageTitle = title ? `${title} | ${profile.name}` : `${profile.name} — Web Security`;
+const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin);
+---
+
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
+    {!noindex && <link rel="canonical" href={canonical} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <link rel="icon" href={sitePath('favicon.png')} type="image/png" />
+    <link rel="sitemap" href={sitePath('sitemap-index.xml')} />
+    <title>{pageTitle}</title>
+    <script is:inline>
+      try {
+        const theme = localStorage.getItem('portfolio-theme');
+        if (theme === 'light' || theme === 'dark') {
+          document.documentElement.dataset.theme = theme;
+        }
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Đến nội dung chính</a>
+    <header class="site-header">
+      <div class="site-wrap header-inner">
+        <a class="wordmark" href={sitePath()} aria-label="Võ Nhật Quang, trang chủ">
+          <span class="wordmark-mark" aria-hidden="true">VQ</span>
+          <span>{profile.handle}</span>
+        </a>
+        <nav class="main-nav" aria-label="Điều hướng chính">
+          <a href={sitePath('#cves')}>Nghiên cứu</a>
+          <a href={sitePath('write-ups/')}>Write-ups</a>
+          <a href={sitePath('#projects')}>Dự án</a>
+        </nav>
+        <button class="theme-toggle" type="button" aria-label="Giao diện tối" aria-pressed="false" hidden>
+          <span class="theme-day" aria-hidden="true">☼</span>
+          <span class="theme-night" aria-hidden="true">☾</span>
+        </button>
+      </div>
+    </header>
+    <main id="main" class="site-wrap">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="site-wrap footer-inner">
+        <span>{profile.name}</span>
+        <a href={`mailto:${profile.email}`}>{profile.email}</a>
+      </div>
+    </footer>
+    <script>
+      const toggle = document.querySelector<HTMLButtonElement>('.theme-toggle');
+      const media = window.matchMedia('(prefers-color-scheme: dark)');
+
+      function isDark() {
+        const theme = document.documentElement.dataset.theme;
+        return theme ? theme === 'dark' : media.matches;
+      }
+
+      function syncThemeToggle() {
+        toggle?.setAttribute('aria-pressed', String(isDark()));
+      }
+
+      if (toggle) {
+        syncThemeToggle();
+        toggle.hidden = false;
+        media.addEventListener('change', syncThemeToggle);
+        toggle.addEventListener('click', () => {
+          const next = isDark() ? 'light' : 'dark';
+          document.documentElement.dataset.theme = next;
+          syncThemeToggle();
+          try {
+            localStorage.setItem('portfolio-theme', next);
+          } catch {}
+        });
+      }
+    </script>
+  </body>
+</html>

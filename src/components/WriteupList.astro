@@ -1,0 +1,29 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { sitePath } from '../lib/routes';
+
+interface Props {
+  entries: CollectionEntry<'writeups'>[];
+}
+
+const { entries } = Astro.props;
+---
+
+<ul role="list" class="entry-list">
+  {
+    entries.map(({ id, data }) => (
+      <li>
+        <a class="entry-link" href={sitePath(`write-ups/${id}/`)}>
+          <span>
+            <span class="entry-title">{data.title}</span>
+            <span class="entry-description">{data.description}</span>
+          </span>
+          <span class="entry-tail">
+            <span class="meta-label">{data.category}{data.challengeCount && ` · ${data.challengeCount} thử thách`}</span>
+            <span class="entry-arrow" aria-hidden="true">→</span>
+          </span>
+        </a>
+      </li>
+    ))
+  }
+</ul>

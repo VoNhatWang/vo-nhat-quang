@@ -1,0 +1,66 @@
+---
+import { profile } from '../data/profile';
+
+const platforms = [
+  { name: 'GitHub', href: profile.github },
+  { name: 'Patchstack', href: profile.patchstack },
+  { name: 'LinkedIn', href: profile.linkedin },
+  { name: 'Email', href: `mailto:${profile.email}` },
+  { name: 'Discord' },
+  { name: 'Facebook', href: profile.facebook },
+];
+---
+
+<section class="platforms" aria-labelledby="platforms-title">
+  <h2 class="meta-label" id="platforms-title">Platforms</h2>
+  <ul class="platform-grid" role="list">
+    {
+      platforms.map(({ name, href }) => (
+        <li>
+          {href ? (
+            <a class="platform-link" href={href}>
+              <span>{name}</span>
+              <span class="platform-action" aria-hidden="true">{href.startsWith('mailto:') ? '→' : '↗'}</span>
+            </a>
+          ) : (
+            <>
+              <button
+                class="platform-link"
+                type="button"
+                data-discord={profile.discord}
+                aria-label={`Sao chép Discord ${profile.discord}`}
+                title={profile.discord}
+                hidden
+              >
+                <span>{name}</span>
+                <span class="platform-action copy-mark" aria-hidden="true">⧉</span>
+              </button>
+              <span class="platform-link" data-discord-fallback>Discord: {profile.discord}</span>
+            </>
+          )}
+        </li>
+      ))
+    }
+  </ul>
+  <p class="platform-status" aria-live="polite" data-copy-status></p>
+</section>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>('[data-discord]');
+  const fallback = document.querySelector<HTMLElement>('[data-discord-fallback]');
+  const status = document.querySelector<HTMLElement>('[data-copy-status]');
+
+  if (button && fallback && status && navigator.clipboard?.writeText) {
+    button.hidden = false;
+    fallback.hidden = true;
+    button.addEventListener('click', async () => {
+      const handle = button.dataset.discord ?? '';
+      try {
+        await navigator.clipboard.writeText(handle);
+        status.textContent = `Đã sao chép ${handle}`;
+      } catch {
+        status.textContent = `Discord: ${handle}`;
+      }
+    });
+  }
+</script>

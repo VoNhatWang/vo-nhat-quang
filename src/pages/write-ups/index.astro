@@ -1,0 +1,17 @@
+---
+import WriteupList from '../../components/WriteupList.astro';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { sitePath } from '../../lib/routes';
+import { getWriteups } from '../../lib/writeups';
+
+const writeups = await getWriteups();
+---
+
+<SiteLayout title="CTF Write-ups" description="Write-up và ghi chú rút ra từ các thử thách CTF về bảo mật web.">
+  <div class="page-heading">
+    <a class="quiet-link" href={sitePath()}><span aria-hidden="true">←</span> Trang chủ</a>
+    <h1>CTF Write-ups</h1>
+    <p>Ghi chú từ các thử thách CTF về bảo mật web.</p>
+  </div>
+  <WriteupList entries={writeups} />
+</SiteLayout>

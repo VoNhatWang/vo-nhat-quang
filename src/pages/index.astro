@@ -1,0 +1,99 @@
+---
+import Platforms from '../components/Platforms.astro';
+import WriteupList from '../components/WriteupList.astro';
+import { profile, wangDefender } from '../data/profile';
+import { certificates, cves } from '../data/records';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { sitePath } from '../lib/routes';
+import { getWriteups } from '../lib/writeups';
+
+const writeups = await getWriteups();
+cves.sort((a, b) => b.cve.localeCompare(a.cve, undefined, { numeric: true }));
+certificates.sort((a, b) => b.issued.localeCompare(a.issued));
+---
+
+<SiteLayout>
+  <section class="home-hero" id="about" aria-labelledby="intro-title">
+    <div>
+      <p class="meta-label hero-focus">Web Security</p>
+      <h1 id="intro-title">{profile.name}<span class="hero-period" aria-hidden="true">.</span></h1>
+      <p class="hero-role">{profile.role}</p>
+      <p class="hero-description">{profile.description}</p>
+    </div>
+    <Platforms />
+  </section>
+
+  <section id="cves" class="editorial-section" aria-labelledby="cves-title">
+    <div class="editorial-heading">
+      <h2 id="cves-title">Published CVEs</h2>
+      <a class="quiet-link" href={profile.patchstack}>Hồ sơ Patchstack <span aria-hidden="true">↗</span></a>
+    </div>
+    {
+      cves.length ? (
+        <ul class="entry-list" role="list">
+          {cves.map((data) => (
+            <li>
+              <a class="entry-link" href={data.url}>
+                <span><span class="meta-label">{data.cve}</span><span class="entry-title">{data.title}</span></span>
+                <span class="entry-arrow" aria-hidden="true">↗</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p class="empty-copy">Hồ sơ Patchstack hiện chưa hiển thị CVE công khai.</p>
+      )
+    }
+  </section>
+
+  <section id="write-ups" class="editorial-section" aria-labelledby="writeups-title">
+    <div class="editorial-heading">
+      <h2 id="writeups-title">CTF Write-ups</h2>
+      <a class="quiet-link" href={sitePath('write-ups/')}>Tất cả bài viết <span aria-hidden="true">→</span></a>
+    </div>
+    <WriteupList entries={writeups.slice(0, 4)} />
+  </section>
+
+  <div class="portfolio-pair">
+    <section id="projects" class="editorial-section" aria-labelledby="projects-title">
+      <div class="editorial-heading"><h2 id="projects-title">Projects</h2></div>
+      <a class="project-feature" href={sitePath('projects/wangdefender/')}>
+        <span class="meta-label">Bảo mật mạng</span>
+        <span class="project-name">{wangDefender.name}</span>
+        <span class="entry-description">{wangDefender.title}</span>
+        <span class="quiet-link">Xem dự án <span aria-hidden="true">→</span></span>
+      </a>
+    </section>
+
+    <section id="achievements" class="editorial-section" aria-labelledby="achievements-title">
+      <div class="editorial-heading"><h2 id="achievements-title">Achievements</h2></div>
+      <div class="award-entry">
+        <p class="meta-label">VISEF 2025–2026</p>
+        <h3>Giải Ba</h3>
+        <p class="entry-description">Đề tài {wangDefender.name}.</p>
+        <a class="quiet-link" href={sitePath('projects/wangdefender/')}>Đề tài dự thi <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+  </div>
+
+  <section id="certificates" class="editorial-section" aria-labelledby="certificates-title">
+    <div class="editorial-heading"><h2 id="certificates-title">Certificates</h2></div>
+    {
+      certificates.length ? (
+        <ul class="entry-list" role="list">
+          {certificates.map((data) => (
+            <li class="certificate-entry">
+              <div>
+                <span class="entry-title">{data.title}</span>
+                <span class="entry-description">{data.issuer} · {data.issued}</span>
+              </div>
+              {data.url && <a class="quiet-link" href={data.url}>Xác thực <span aria-hidden="true">↗</span></a>}
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p class="empty-copy">Chứng chỉ sẽ được bổ sung cùng thông tin xác thực.</p>
+      )
+    }
+  </section>
+</SiteLayout>
