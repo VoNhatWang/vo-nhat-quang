@@ -3,7 +3,8 @@ import EyeIcon from '../assets/icons/eye.svg';
 
 const origin = Astro.site?.origin ?? '';
 const namespace = Astro.site?.hostname ?? '';
-const key = import.meta.env.BASE_URL.replace(/^\/|\/$/g, '') || 'portfolio';
+// Retain the existing counter after changing the deployment path.
+const key = 'vo-nhat-quang';
 const endpoint = `https://counterapi.com/api/${namespace}/view/${encodeURIComponent(key)}`;
 ---
 

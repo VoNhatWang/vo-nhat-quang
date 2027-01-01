@@ -411,7 +411,7 @@ button {
 }
 
 .entry-link,
-.experience-entry,
+.entry-panel,
 .award-feature {
   display: grid;
   align-items: center;
@@ -430,11 +430,19 @@ button {
 }
 
 .entry-link,
-.experience-entry {
+.entry-panel {
   padding: clamp(1rem, 2.4vw, 1.38rem);
 }
 
 .entry-link { grid-template-columns: minmax(0, 1fr) auto; }
+
+.skills-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  align-items: start;
+}
+
+.skills-grid dt { font-weight: 600; }
+.skills-grid dd { margin-top: .25rem; }
 
 .entry-main { min-width: 0; overflow-wrap: anywhere; }
 

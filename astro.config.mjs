@@ -2,7 +2,7 @@ import sitemap from '@astrojs/sitemap';
 import tailwind from '@tailwindcss/vite';
 import { defineConfig } from 'astro/config';
 
-const base = '/vo-nhat-quang';
+const base = '/portfolio';
 
 export default defineConfig({
   site: 'https://vonhatwang.github.io',

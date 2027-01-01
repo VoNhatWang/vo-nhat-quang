@@ -4,6 +4,20 @@ export const profile = {
   role: 'Security Researcher · Penetration Tester · CTFer',
   description:
     'I focus on web application security. I study how vulnerabilities arise, practice penetration testing, and share what I learn through CTF write-ups and projects.',
+  technicalSkills: [
+    {
+      area: 'Web Security',
+      skills: ['Web application security', 'Penetration testing', 'Vulnerability research'],
+    },
+    {
+      area: 'Infrastructure',
+      skills: ['Server administration', 'Network defense', 'Data backup'],
+    },
+    {
+      area: 'Web Development',
+      skills: ['Astro', 'TypeScript', 'Tailwind CSS'],
+    },
+  ],
   email: 'nhatwangcyber@gmail.com',
   discord: 'quagmire_gentleman',
   github: 'https://github.com/VoNhatWang',

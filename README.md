@@ -1,43 +1,37 @@
-# Võ Nhật Quang — Portfolio
+# Portfolio
 
-Portfolio tĩnh dùng Astro, TypeScript, Tailwind CSS và Markdown. URL triển khai là
-https://vonhatwang.github.io/vo-nhat-quang/.
+A static personal portfolio built with Astro, TypeScript, Tailwind CSS, and Markdown.
 
-## Chạy local
+## Local development
 
-Dùng Node.js 24 trở lên và npm.
+Use the Node.js version in `.nvmrc` with npm.
 
 ```sh
 npm ci
 npm run dev
-npm run check
-npm run build
-npm run preview
 ```
 
-Astro dùng đường dẫn gốc `/vo-nhat-quang/` ở cả dev và production. Terminal báo
-địa chỉ preview, ví dụ `http://localhost:4321/vo-nhat-quang/`.
+Open the URL shown by Astro, including the configured base path.
 
-## Sửa nội dung
-
-| Nội dung | Vị trí |
+| Command | Purpose |
 | --- | --- |
-| Giới thiệu và liên kết | `src/data/profile.ts` |
-| CTF write-ups | Mỗi bài một file Markdown trong `src/content/writeups/` |
-| CVE công khai | `src/data/cves.json`, mỗi mục có `cve`, `title` và `url` |
-| Chứng chỉ | `src/data/certificates.json`, mỗi mục có `title`, `issuer`, `issued` và tùy chọn `url` |
-| Thành tích WangDefender | `src/data/profile.ts` và `src/pages/achievements/wangdefender.astro` |
-| Bảng màu tối | `src/styles/global.css` |
+| `npm run check` | Check Astro and TypeScript files |
+| `npm run build` | Build the static site into `dist/` |
+| `npm run preview` | Preview the production build locally |
 
-Đặt `issued` theo dạng `YYYY-MM-DD` để sắp xếp được theo thời gian. Với bài
-Markdown, tăng `order` để bài xuất hiện trước trong danh sách. Bài KCSC là bản
-biên tập tập trung vào tổng quan và bài học phòng thủ.
+## Project structure
 
-## Deploy
+| Path | Contents |
+| --- | --- |
+| `src/data/` | Profile information and structured content |
+| `src/content/` | Markdown articles |
+| `src/pages/` | Page routes and section markup |
+| `src/components/` | Shared components |
+| `src/styles/` | Global styles |
+| `public/` | Static files copied to the build output |
 
-Trong repo GitHub, mở **Settings → Pages → Build and deployment** và chọn
-**GitHub Actions**. Workflow `.github/workflows/deploy.yml` kiểm tra kiểu,
-build và publish thư mục `dist/` khi có push lên nhánh triển khai.
+## Deployment
 
-Khi dùng project Pages, `site` là host GitHub Pages và `base` là đường dẫn
-repo. Giữ cấu hình này đồng nhất với URL thực tế để liên kết và sitemap hoạt động.
+Set `site` to the deployment origin and `base` to the path the site is published under in `astro.config.mjs`. For a GitHub Pages project site, set `base` to the repository name with a leading slash.
+
+Select **GitHub Actions** as the publishing source under **Settings → Pages**. The deployment workflow builds and publishes `dist/` when changes are pushed to the configured branch.
