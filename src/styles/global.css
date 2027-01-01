@@ -3,19 +3,19 @@
 
 :root {
   color-scheme: dark;
-  --canvas: #151112;
-  --surface: #20191b;
-  --surface-hover: #2b2225;
-  --raised: #281f22;
-  --ink: #f4eff0;
-  --body: #d2c9cb;
-  --muted: #beb1b5;
-  --border: #43363a;
-  --grid: #33282b;
-  --accent-text: #f47870;
+  --canvas: #090b0a;
+  --surface: #151816;
+  --surface-hover: #202522;
+  --raised: #1b201d;
+  --ink: #f3f5f3;
+  --body: #cdd4ce;
+  --muted: #b0bbb2;
+  --border: #343d35;
+  --grid: #252d27;
+  --accent-text: #aae114;
   --focus: var(--accent-text);
-  --accent-fill: #e45f58;
-  --accent-ink: #221314;
+  --accent-fill: var(--accent-text);
+  --accent-ink: #061400;
   --sans: "Geist Variable", system-ui, sans-serif;
   --mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
 }
