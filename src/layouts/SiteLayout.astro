@@ -3,6 +3,7 @@ import '@fontsource-variable/geist';
 import '@fontsource/doto/latin-700.css';
 import '../styles/global.css';
 
+import VisitCounter from '../components/VisitCounter.astro';
 import { profile } from '../data/profile';
 import { sitePath } from '../lib/routes';
 
@@ -24,7 +25,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin);
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="dark" />
-    <meta name="theme-color" content="#111512" />
+    <meta name="theme-color" content="#151112" />
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex" />}
     {!noindex && <link rel="canonical" href={canonical} />}
@@ -44,9 +45,9 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin);
           <a href={sitePath()}>Home</a>
           <a href={sitePath('#cves')}>Research</a>
           <a href={sitePath('write-ups/')}>Write-ups</a>
+          <a href={sitePath('#projects')}>Projects</a>
           <a href={sitePath('#achievements')}>Achievements</a>
         </nav>
-        <a class="button button-primary header-contact" href={`mailto:${profile.email}`}>Contact <span class="arrow" aria-hidden="true">↗</span></a>
       </div>
     </header>
     <main id="main" class:list={['site-main', { 'site-wrap': !fullWidth }]}>
@@ -54,8 +55,11 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin);
     </main>
     <footer class="site-footer">
       <div class="site-wrap footer-inner">
-        <span>{profile.name}</span>
-        <a href={`mailto:${profile.email}`}>{profile.email}</a>
+        <div class="footer-identity">
+          <span>{profile.name}</span>
+          <a href={`mailto:${profile.email}`}>{profile.email}</a>
+        </div>
+        {!noindex && <VisitCounter />}
       </div>
     </footer>
   </body>

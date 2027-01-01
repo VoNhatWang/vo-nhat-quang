@@ -1,0 +1,75 @@
+---
+import EyeIcon from '../assets/icons/eye.svg';
+
+const origin = Astro.site?.origin ?? '';
+const namespace = Astro.site?.hostname ?? '';
+const key = import.meta.env.BASE_URL.replace(/^\/|\/$/g, '') || 'portfolio';
+const endpoint = `https://counterapi.com/api/${namespace}/view/${encodeURIComponent(key)}`;
+---
+
+<div class="visit-counter" data-visit-endpoint={endpoint} data-visit-origin={origin}>
+  <EyeIcon aria-hidden="true" focusable="false" />
+  <span data-visit-count aria-live="polite">—</span>
+  <span>visits</span>
+</div>
+
+<script>
+  const counter = document.querySelector<HTMLElement>('[data-visit-endpoint]');
+  const value = counter?.querySelector<HTMLElement>('[data-visit-count]');
+  const endpoint = counter?.dataset.visitEndpoint;
+  const storageKey = 'vo-nhat-quang:visit-count';
+
+  if (counter && value && endpoint) {
+    const isPublished = location.origin === counter.dataset.visitOrigin;
+    const format = new Intl.NumberFormat('en-US');
+
+    async function loadVisits(output: HTMLElement, address: string) {
+      let previous: number | undefined;
+      try {
+        const stored = sessionStorage.getItem(storageKey);
+        if (stored !== null) {
+          const count = Number(stored);
+          if (Number.isSafeInteger(count) && count >= 0) previous = count;
+        }
+      } catch {}
+
+      if (previous !== undefined) output.textContent = format.format(previous);
+
+      const readOnly = !isPublished || previous !== undefined;
+      const url = new URL(address);
+      if (readOnly) url.searchParams.set('readOnly', 'true');
+
+      try {
+        const response = await fetch(url, {
+          cache: 'no-store',
+          credentials: 'omit',
+          referrerPolicy: 'no-referrer',
+          keepalive: true,
+          signal: AbortSignal.timeout(4500),
+        });
+        if (!response.ok) return;
+        const { value: count } = await response.json() as { value?: unknown };
+        if (typeof count !== 'number' || !Number.isSafeInteger(count) || count < 0) return;
+
+        const total = Math.max(previous ?? 0, count);
+        output.textContent = format.format(total);
+        if (isPublished) {
+          try {
+            sessionStorage.setItem(storageKey, String(total));
+          } catch {}
+        }
+      } catch {
+        // The most recently displayed count remains visible when the service is unavailable.
+      }
+    }
+
+    const scheduleVisit = () => {
+      const update = () => void loadVisits(value, endpoint);
+      if ('requestIdleCallback' in window) window.requestIdleCallback(update, { timeout: 1200 });
+      else update();
+    };
+
+    if (document.readyState === 'complete') scheduleVisit();
+    else window.addEventListener('load', scheduleVisit, { once: true });
+  }
+</script>

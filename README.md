@@ -45,7 +45,14 @@ repo. Giữ cấu hình này đồng nhất với URL thực tế để liên k�
 ## Tham khảo UI
 
 [Patchstack](https://patchstack.com/) là tham chiếu cho typography sans-serif,
-bố cục và chuyển động. Portfolio dùng Geist, Doto, nền than pha rêu và điểm nhấn emerald.
+bố cục và chuyển động. Portfolio dùng Geist, Doto, nền than pha đỏ và điểm nhấn đỏ san hô.
 Nội dung website viết bằng tiếng Anh.
 
 Hàng Platforms dùng [Tabler Icons](https://tabler.io/icons) và [biểu tượng Patchstack](https://patchstack.com/favicon.png).
+
+## Bộ đếm lượt ghé
+
+Footer dùng [CounterAPI.com](https://counterapi.com/) với một bộ đếm chung cho toàn
+site. Lượt mở đầu tiên của mỗi phiên tab trên GitHub Pages được ghi nhận. Các lần
+điều hướng tiếp theo và bản preview chỉ đọc. Bộ đếm là ước lượng lượt ghé và dùng
+session storage để hạn chế đếm lặp trong cùng tab.
