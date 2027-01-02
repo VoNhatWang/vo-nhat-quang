@@ -103,18 +103,21 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin);
       if (start <= 0) return;
 
       if (reducedMotion.matches) {
-        window.scrollTo(0, 0);
+        window.scrollTo({ top: 0, behavior: 'instant' });
         return;
       }
 
       cancelScroll();
-      const duration = Math.min(1200, Math.max(800, start * 0.5));
+      const duration = Math.min(1600, Math.max(1100, start * 0.7));
       const startTime = performance.now();
       const easeOutCubic = (progress: number) => 1 - Math.pow(1 - progress, 3);
 
       const step = (now: number) => {
-        const progress = Math.min((now - startTime) / duration, 1);
-        window.scrollTo(0, Math.round(start * (1 - easeOutCubic(progress))));
+        const progress = Math.max(0, Math.min((now - startTime) / duration, 1));
+        window.scrollTo({
+          top: Math.round(start * (1 - easeOutCubic(progress))),
+          behavior: 'instant',
+        });
         if (progress < 1) {
           scrollFrame = requestAnimationFrame(step);
         } else {
