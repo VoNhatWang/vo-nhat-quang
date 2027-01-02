@@ -15,4 +15,8 @@ const writeups = defineCollection({
   schema: writeupSchema,
 });
 
-export const collections = { writeups };
+const projects = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/projects' }),
+});
+
+export const collections = { writeups, projects };

@@ -13,6 +13,12 @@ const escapeXml = (value: string) =>
 
 export const GET: APIRoute = async () => {
   const writeups = await getWriteups();
+  const latestDate = writeups.reduce<Date | undefined>((latest, entry) => {
+    const date = entry.data.date;
+    if (!date) return latest;
+    return !latest || date > latest ? date : latest;
+  }, undefined);
+
   const items = writeups.map((entry) => {
     const link = absoluteUrl(`write-ups/${entry.id}/`);
     const pubDate = entry.data.date ? `<pubDate>${entry.data.date.toUTCString()}</pubDate>` : '';
@@ -35,6 +41,8 @@ export const GET: APIRoute = async () => {
     `<link>${escapeXml(absoluteUrl('write-ups/'))}</link>`,
     '<description>Web security CTF write-ups and security research notes.</description>',
     '<language>vi</language>',
+    `<lastBuildDate>${latestDate ? latestDate.toUTCString() : new Date().toUTCString()}</lastBuildDate>`,
+    `<generator>${escapeXml(SITE_NAME)}</generator>`,
     `<atom:link href="${escapeXml(absoluteUrl('rss.xml'))}" rel="self" type="application/rss+xml" />`,
     items,
     '</channel>',
