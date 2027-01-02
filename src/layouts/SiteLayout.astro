@@ -86,8 +86,43 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin);
     window.addEventListener('scroll', updateVisibility, { passive: true });
     updateVisibility();
 
+    let scrollFrame: number | undefined;
+
+    const cancelScroll = () => {
+      if (scrollFrame !== undefined) {
+        cancelAnimationFrame(scrollFrame);
+        scrollFrame = undefined;
+      }
+    };
+
+    window.addEventListener('wheel', cancelScroll, { passive: true });
+    window.addEventListener('touchstart', cancelScroll, { passive: true });
+
     backToTop.addEventListener('click', () => {
-      window.scrollTo({ top: 0, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
+      const start = window.scrollY;
+      if (start <= 0) return;
+
+      if (reducedMotion.matches) {
+        window.scrollTo(0, 0);
+        return;
+      }
+
+      cancelScroll();
+      const duration = Math.min(1200, Math.max(800, start * 0.5));
+      const startTime = performance.now();
+      const easeOutCubic = (progress: number) => 1 - Math.pow(1 - progress, 3);
+
+      const step = (now: number) => {
+        const progress = Math.min((now - startTime) / duration, 1);
+        window.scrollTo(0, Math.round(start * (1 - easeOutCubic(progress))));
+        if (progress < 1) {
+          scrollFrame = requestAnimationFrame(step);
+        } else {
+          scrollFrame = undefined;
+        }
+      };
+
+      scrollFrame = requestAnimationFrame(step);
     });
   }
 </script>
