@@ -14,8 +14,8 @@ interface Props {
   fullWidth?: boolean;
 }
 
-const { title, description = profile.description, noindex = false, fullWidth = false } = Astro.props;
-const pageTitle = title ? `${title} | ${profile.name}` : `${profile.name} | ${profile.alias}`;
+const { description = profile.description, noindex = false, fullWidth = false } = Astro.props;
+const pageTitle = `${profile.name} | ${profile.alias}`;
 const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin);
 ---
 
