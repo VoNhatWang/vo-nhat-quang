@@ -13,25 +13,21 @@ import { sitePath } from '../../lib/routes';
       <p>{wangDefender.title}</p>
     </header>
 
-    <article class="prose article-copy project-article">
-      <nav class="project-toc" aria-label="On this page">
+    <div class="article-layout">
+      <nav class="article-toc" aria-label="Table of contents">
         <p class="pixel-label">On this page</p>
         <ol role="list">
-          <li><a href="#overview">Overview</a></li>
           <li><a href="#architecture">Architecture</a></li>
-          <li><a href="#netshield">NetShield</a></li>
-          <li><a href="#ciphershield">CipherShield</a></li>
-          <li><a href="#turboboost">TurboBoost</a></li>
-          <li><a href="#dashboard">Control dashboard</a></li>
-          <li><a href="#methodology">Methodology</a></li>
+          <li class="article-toc-sub"><a href="#netshield">NetShield</a></li>
+          <li class="article-toc-sub"><a href="#ciphershield">CipherShield</a></li>
+          <li class="article-toc-sub"><a href="#turboboost">TurboBoost</a></li>
+          <li class="article-toc-sub"><a href="#dashboard">Control dashboard</a></li>
           <li><a href="#results">Results</a></li>
-          <li><a href="#evaluation">Evaluation</a></li>
-          <li><a href="#innovation">Innovation</a></li>
-          <li><a href="#future">Limitations &amp; future work</a></li>
           <li><a href="#recognition">Recognition</a></li>
         </ol>
       </nav>
 
+      <article class="prose article-copy project-article">
       <p>
         WangDefender is a unified security architecture that combines network defense, data
         protection, and system performance optimization in one closed-loop platform. Instead of
@@ -39,24 +35,6 @@ import { sitePath } from '../../lib/routes';
         and TurboBoost — around a central Java Orchestrator. The project won third place at
         VISEF 2025–2026 and remains a private project: its source code and full technical report
         are not publicly available.
-      </p>
-
-      <h2 id="overview">Overview</h2>
-      <p>
-        Modern infrastructure faces blended, rapidly changing attacks, while common tools such as
-        Fail2ban, Anti DDoS Guardian, and BitLocker each protect only one narrow layer. Gaps between
-        those layers introduce delay and weaken the overall defense. WangDefender was designed
-        around the CIA security model — Confidentiality, Integrity, and Availability — together
-        with strict performance goals: stable throughput and low latency under attack, low CPU and
-        RAM consumption, and fast encryption and decryption.
-      </p>
-      <p>
-        The system addresses four research questions: whether a unified architecture can stop
-        infrastructure-crippling attacks; whether adaptive defense outperforms static rules;
-        whether encryption can remain fast, authenticated, and integrity-preserving; and whether
-        the platform can keep CPU usage low during sustained attacks. An early prototype based only
-        on iptables became overloaded as traffic increased, which led to moving packet filtering to
-        XDP at the lowest layer of the Linux kernel.
       </p>
 
       <h2 id="architecture">Architecture</h2>
@@ -194,23 +172,6 @@ import { sitePath } from '../../lib/routes';
         </li>
       </ul>
 
-      <h2 id="methodology">Methodology and deployment</h2>
-      <p>
-        The project followed a three-phase experimental process: research and design (defining the
-        reference security model and evaluation criteria), system development (implementing the
-        three pillars and the dashboard), and testing and evaluation (real-world deployment plus
-        simulated attack scenarios, followed by quantitative review and tuning).
-      </p>
-      <p>
-        WangDefender was deployed on physical servers for realistic measurements. The primary test
-        server in Singapore ran Ubuntu Server 24.04 LTS on an AMD Ryzen 7 5800X with 128 GB DDR4
-        3200 MHz RAM, 2 × 1 TB NVMe drives in RAID 1, an Intel X550 Dual Port 10 GbE network card,
-        and 1 Gbps bandwidth. The system was evaluated on servers in Singapore and Vietnam and
-        independently on a customer server, including validation on a company's infrastructure.
-        Tests used real, unpredictable mixed attacks such as TCP SYN Flood and TCP ACK Flood rather
-        than only simulations.
-      </p>
-
       <h2 id="results">Results</h2>
       <p>
         Under real DDoS traffic, NetShield eliminated almost all attack traffic while legitimate
@@ -250,98 +211,12 @@ import { sitePath } from '../../lib/routes';
         respectively while preserving data integrity.
       </p>
 
-      <h2 id="evaluation">Evaluation and comparison</h2>
-      <p>
-        WangDefender proved stable, effective, and cost-efficient in real operation. An independent
-        customer evaluation noted that it cost less and solved problems that previous solutions did
-        not address, while the system is suitable for government agencies, enterprises, educational
-        institutions, healthcare facilities, data centers, and critical digital infrastructure.
-      </p>
-      <table>
-        <thead>
-          <tr>
-            <th>Criterion</th>
-            <th>WangDefender</th>
-            <th>Anti DDoS Guardian</th>
-            <th>Fail2ban</th>
-            <th>BitLocker</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Protection scope</td>
-            <td>Unified: network, data, performance</td>
-            <td>DDoS and brute-force</td>
-            <td>Spam and brute-force</td>
-            <td>Disk encryption</td>
-          </tr>
-          <tr>
-            <td>Attack adaptation</td>
-            <td>Automatic analysis and adaptation (XDS)</td>
-            <td>None</td>
-            <td>Passive, log-based</td>
-            <td>None</td>
-          </tr>
-          <tr>
-            <td>Performance</td>
-            <td>High speed, low resource usage</td>
-            <td>Slow, resource-heavy</td>
-            <td>Slow, resource-heavy</td>
-            <td>Depends on algorithm</td>
-          </tr>
-          <tr>
-            <td>Data safety</td>
-            <td>Strong encryption and backup</td>
-            <td>None</td>
-            <td>None</td>
-            <td>Encryption only, no backup</td>
-          </tr>
-          <tr>
-            <td>Interface</td>
-            <td>Friendly, complete, visual</td>
-            <td>Friendly, less visual</td>
-            <td>None</td>
-            <td>Friendly, less visual</td>
-          </tr>
-        </tbody>
-      </table>
-
-      <h2 id="innovation">Innovation and technical contribution</h2>
-      <p>
-        The core innovation is architectural: replacing a collection of disconnected tools with a
-        unified three-pillar design that removes processing delays between components. XDP moves
-        packet inspection to the lowest layer of the operating system, while XDS closes the loop by
-        analyzing attack characteristics, generating XDP code, and loading it into the Linux kernel
-        in real time for new attack variants.
-      </p>
-      <p>
-        The design pairs high-speed kernel-level filtering with flexible userspace business logic,
-        and applies deep optimization directly to the Linux kernel and network hardware. Together,
-        these techniques turn an ordinary server into a high-performance dedicated security
-        appliance.
-      </p>
-
-      <h2 id="future">Limitations, future work, and recommendations</h2>
-      <p>
-        Because WangDefender intervenes directly in core system components, its advanced controls
-        may present a learning barrier for general users without server administration experience.
-        Future work will continue optimizing performance and expand specialized defenses such as
-        Service Filter for per-service traffic filtering, with the long-term goal of becoming a
-        trusted unified security platform for Vietnam and international use.
-      </p>
-      <p>
-        For best results, the system should run on stable, adequately configured infrastructure,
-        with operating parameters tuned to actual needs and the operating system and WangDefender
-        kept up to date. Target deployments include government agencies, enterprises, educational
-        and healthcare organizations, data centers, and critical digital infrastructure seeking
-        stronger security, lower operating cost, and greater self-reliance.
-      </p>
-
       <h2 id="recognition">Recognition</h2>
       <p>
         WangDefender won third place at {wangDefender.competition}. It is a private project and its
         source code is not publicly available.
       </p>
-    </article>
+      </article>
+    </div>
   </div>
 </SiteLayout>
