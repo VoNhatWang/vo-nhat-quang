@@ -1,6 +1,7 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import { sitePath } from '../lib/routes';
+import EmptyState from './EmptyState.astro';
 
 interface Props {
   entries: CollectionEntry<'writeups'>[];
@@ -9,23 +10,27 @@ interface Props {
 const { entries } = Astro.props;
 ---
 
-<ul role="list" class="entry-list">
-  {
-    entries.map(({ id, data }) => (
-      <li>
-        <a class="entry-link" href={sitePath(`write-ups/${id}/`)}>
-          <span class="entry-main">
-            <span class="entry-title">{data.title}</span>
-            <span class="entry-description">{data.description}</span>
-          </span>
-          <span class="entry-tail">
-            {data.challengeCount !== undefined && (
-              <span class="meta-label">{data.challengeCount} {data.challengeCount === 1 ? 'challenge' : 'challenges'}</span>
-            )}
-            <span class="entry-arrow arrow" aria-hidden="true">→</span>
-          </span>
-        </a>
-      </li>
-    ))
-  }
-</ul>
+{
+  entries.length ? (
+    <ul role="list" class="entry-list">
+      {entries.map(({ id, data }) => (
+        <li>
+          <a class="entry-link" href={sitePath(`write-ups/${id}/`)}>
+            <span class="entry-main">
+              <span class="entry-title">{data.title}</span>
+              <span class="entry-description">{data.description}</span>
+            </span>
+            <span class="entry-tail">
+              {data.challengeCount !== undefined && (
+                <span class="meta-label">{data.challengeCount} {data.challengeCount === 1 ? 'challenge' : 'challenges'}</span>
+              )}
+              <span class="entry-arrow arrow" aria-hidden="true">→</span>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  ) : (
+    <EmptyState message="No CTF write-ups published yet." />
+  )
+}

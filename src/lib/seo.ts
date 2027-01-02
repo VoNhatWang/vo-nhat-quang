@@ -33,7 +33,7 @@ export const personSchema: JsonLd = {
   jobTitle: profile.role,
   description: profile.description,
   email: `mailto:${profile.email}`,
-  sameAs: [profile.github, profile.linkedin, profile.facebook, profile.patchstack],
+  sameAs: [profile.github, profile.linkedin, profile.patchstack],
   knowsAbout: [
     'Web application security',
     'Penetration testing',
@@ -57,10 +57,12 @@ export const websiteSchema: JsonLd = {
 export function webPageSchema({
   pathname,
   description,
+  name = SITE_NAME,
   type = 'WebPage',
 }: {
   pathname: string;
   description: string;
+  name?: string;
   type?: string;
 }): JsonLd {
   const url = absolutePath(pathname);
@@ -68,7 +70,7 @@ export function webPageSchema({
     '@type': type,
     '@id': `${url}#webpage`,
     url,
-    name: SITE_NAME,
+    name,
     description,
     inLanguage: 'en',
     isPartOf: { '@id': WEBSITE_ID },

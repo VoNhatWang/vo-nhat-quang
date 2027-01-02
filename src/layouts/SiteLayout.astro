@@ -17,6 +17,7 @@ import {
 } from '../lib/seo';
 
 interface Props {
+  title?: string;
   description?: string;
   noindex?: boolean;
   fullWidth?: boolean;
@@ -26,6 +27,7 @@ interface Props {
 }
 
 const {
+  title,
   description = profile.description,
   noindex = false,
   fullWidth = false,
@@ -33,13 +35,13 @@ const {
   publishedTime,
   schema,
 } = Astro.props;
-const pageTitle = SITE_NAME;
+const pageTitle = title ? `${title} | ${SITE_NAME}` : SITE_NAME;
 const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin);
 const pageType = Astro.url.pathname === sitePath() ? 'ProfilePage' : 'WebPage';
 const schemaNodes: JsonLd[] = [
   websiteSchema,
   personSchema,
-  webPageSchema({ pathname: Astro.url.pathname, description, type: pageType }),
+  webPageSchema({ pathname: Astro.url.pathname, description, name: pageTitle, type: pageType }),
 ];
 if (schema) schemaNodes.push(...(Array.isArray(schema) ? schema : [schema]));
 const jsonLd = serializeJsonLd(schemaNodes);
@@ -120,6 +122,16 @@ const ogImageAlt = `${profile.name} — ${profile.role}`;
 </html>
 
 <script>
+  for (const link of document.querySelectorAll<HTMLAnchorElement>('a[href]')) {
+    const url = new URL(link.href, window.location.href);
+    if ((url.protocol !== 'http:' && url.protocol !== 'https:') || url.origin === window.location.origin) continue;
+    link.target = '_blank';
+    const rel = new Set(link.rel.split(/\s+/).filter(Boolean));
+    rel.add('noopener');
+    rel.add('noreferrer');
+    link.rel = [...rel].join(' ');
+  }
+
   const backToTop = document.querySelector<HTMLButtonElement>('[data-back-to-top]');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 

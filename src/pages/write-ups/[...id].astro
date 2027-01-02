@@ -20,6 +20,7 @@ const sections = headings.filter(({ depth }) => depth === 2);
 ---
 
 <SiteLayout
+  title={entry.data.title}
   description={entry.data.description}
   ogType="article"
   publishedTime={entry.data.date?.toISOString()}
@@ -47,7 +48,7 @@ const sections = headings.filter(({ depth }) => depth === 2);
         </ol>
       </nav>
     )}
-    <article class="prose article-copy">
+    <article class="prose article-copy" lang="vi">
       <Content />
     </article>
   </div>

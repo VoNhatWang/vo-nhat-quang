@@ -8,7 +8,7 @@ import { cves } from '../data/records';
     <ul class="entry-list" role="list">
       {cves.map(({ cve, title, url }) => (
         <li>
-          <a class="entry-link" href={url}>
+          <a class="entry-link" href={url} target="_blank" rel="noopener noreferrer">
             <span class="entry-main">
               <span class="meta-label entry-category">{cve}</span>
               <span class="entry-title">{title}</span>

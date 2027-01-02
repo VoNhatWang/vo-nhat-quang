@@ -8,7 +8,6 @@ export interface Profile {
   github: string;
   patchstack: string;
   linkedin: string;
-  facebook: string;
 }
 
 export interface ProjectEntry {
@@ -30,7 +29,6 @@ export const profile: Profile = {
   github: 'https://github.com/VoNhatWang',
   patchstack: 'https://vdp.patchstack.com/database/researchers/374f458c-38e4-441d-b221-b44ea29f818f',
   linkedin: 'https://www.linkedin.com/in/v%C3%B5-nh%E1%BA%ADt-quang-322b253b2/',
-  facebook: 'https://www.facebook.com/vonhatquanggg/',
 };
 
 export const wangDefender = {

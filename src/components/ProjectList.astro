@@ -1,23 +1,33 @@
 ---
 import { projects } from '../data/profile';
 import { sitePath } from '../lib/routes';
+import EmptyState from './EmptyState.astro';
 ---
 
-<ul class="entry-list" role="list">
-  {
-    projects.map((project) => (
-      <li>
-        <a class="entry-link" href={project.external ? project.href : sitePath(project.href)}>
-          <span class="entry-main">
-            <span class="entry-title">{project.name}</span>
-            <span class="entry-description">{project.description}</span>
-          </span>
-          <span class="entry-tail">
-            <span class="meta-label">{project.meta}</span>
-            <span class="entry-arrow arrow" aria-hidden="true">{project.external ? '↗' : '→'}</span>
-          </span>
-        </a>
-      </li>
-    ))
-  }
-</ul>
+{
+  projects.length ? (
+    <ul class="entry-list" role="list">
+      {projects.map((project) => (
+        <li>
+          <a
+            class="entry-link"
+            href={project.external ? project.href : sitePath(project.href)}
+            target={project.external ? '_blank' : undefined}
+            rel={project.external ? 'noopener noreferrer' : undefined}
+          >
+            <span class="entry-main">
+              <span class="entry-title">{project.name}</span>
+              <span class="entry-description">{project.description}</span>
+            </span>
+            <span class="entry-tail">
+              <span class="meta-label">{project.meta}</span>
+              <span class="entry-arrow arrow" aria-hidden="true">{project.external ? '↗' : '→'}</span>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  ) : (
+    <EmptyState message="No projects listed yet." />
+  )
+}

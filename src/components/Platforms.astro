@@ -1,6 +1,5 @@
 ---
 import DiscordIcon from '../assets/icons/brand-discord.svg';
-import FacebookIcon from '../assets/icons/brand-facebook.svg';
 import GitHubIcon from '../assets/icons/brand-github.svg';
 import LinkedInIcon from '../assets/icons/brand-linkedin.svg';
 import MailIcon from '../assets/icons/mail.svg';
@@ -8,7 +7,6 @@ import patchstackMark from '../assets/icons/patchstack.png';
 import { profile } from '../data/profile';
 
 const platforms = [
-  { name: 'Facebook', href: profile.facebook, Icon: FacebookIcon },
   { name: 'Discord' },
   { name: 'GitHub', href: profile.github, Icon: GitHubIcon },
   { name: 'LinkedIn', href: profile.linkedin, Icon: LinkedInIcon },
@@ -23,7 +21,13 @@ const platforms = [
       platforms.map(({ name, href, Icon, image }) => (
         <li>
           {href ? (
-            <a class="platform-link" href={href} aria-label={name} rel="me noopener noreferrer">
+            <a
+              class="platform-link"
+              href={href}
+              aria-label={name}
+              target={href.startsWith('http') ? '_blank' : undefined}
+              rel="me noopener noreferrer"
+            >
               {Icon && <Icon aria-hidden="true" focusable="false" />}
               {image && <img src={image} width="19" height="19" alt="" />}
               <span class="platform-tooltip" aria-hidden="true">{name}</span>
