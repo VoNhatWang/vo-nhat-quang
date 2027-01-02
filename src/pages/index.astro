@@ -64,9 +64,9 @@ const nameCharacters = Array.from(profile.name);
             {nameCharacters.map((character) => character === ' ' ? (
               <span class="magic-char magic-char-space"><span class="magic-char-target">&nbsp;</span></span>
             ) : (
-              <span class="magic-char is-scrambling">
+              <span class="magic-char is-pending">
                 <span class="magic-char-target">{character}</span>
-                <span class="magic-char-scramble">#</span>
+                <span class="magic-char-scramble"></span>
               </span>
             ))}
           </span>
@@ -199,39 +199,47 @@ const nameCharacters = Array.from(profile.name);
     const chars = Array.from(magicTitle.querySelectorAll<HTMLElement>('.magic-char:not(.magic-char-space)'));
     const scrambleEls = chars.map((char) => char.querySelector<HTMLElement>('.magic-char-scramble'));
     const glyphs = '0123456789#%&*+<>/\\=?XKNV';
-    const baseDelay = 180;
-    const stagger = 62;
-    const lockTimes = chars.map((_, index) => baseDelay + index * stagger);
+    const baseDelay = 140;
+    const stagger = 90;
+    const scrambleDuration = 300;
+    const startTimes = chars.map((_, index) => baseDelay + index * stagger);
+    const lockTimes = startTimes.map((time) => time + scrambleDuration);
     const start = performance.now();
     let lastStep = -1;
 
     const tick = (now: number) => {
       const elapsed = now - start;
-      const step = Math.floor(elapsed / 55);
+      const step = Math.floor(elapsed / 60);
 
-      if (step !== lastStep) {
-        lastStep = step;
-        for (let i = 0; i < chars.length; i++) {
-          if (elapsed >= lockTimes[i]) continue;
-          const scramble = scrambleEls[i];
-          if (scramble) scramble.textContent = glyphs[(step + i * 4) % glyphs.length];
-        }
-      }
-
-      let allLocked = true;
       for (let i = 0; i < chars.length; i++) {
-        if (elapsed >= lockTimes[i]) {
-          if (!chars[i].classList.contains('is-locked')) {
-            chars[i].classList.remove('is-scrambling');
-            chars[i].classList.add('is-locked');
-            if (scrambleEls[i]) scrambleEls[i]!.textContent = '';
+        const char = chars[i];
+        const scramble = scrambleEls[i];
+
+        if (elapsed < startTimes[i]) {
+          char.classList.add('is-pending');
+          continue;
+        }
+
+        if (elapsed < lockTimes[i]) {
+          if (!char.classList.contains('is-scrambling')) {
+            char.classList.remove('is-pending');
+            char.classList.add('is-scrambling');
+            if (scramble) scramble.textContent = glyphs[(step + i * 4) % glyphs.length];
+          } else if (scramble && step !== lastStep) {
+            scramble.textContent = glyphs[(step + i * 4) % glyphs.length];
           }
-        } else {
-          allLocked = false;
+          continue;
+        }
+
+        if (!char.classList.contains('is-locked')) {
+          char.classList.remove('is-pending', 'is-scrambling');
+          char.classList.add('is-locked');
+          if (scramble) scramble.textContent = '';
         }
       }
 
-      if (!allLocked) requestAnimationFrame(tick);
+      if (step !== lastStep) lastStep = step;
+      if (elapsed < lockTimes[lockTimes.length - 1]) requestAnimationFrame(tick);
     };
 
     requestAnimationFrame(tick);
