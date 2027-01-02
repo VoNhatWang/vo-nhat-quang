@@ -261,6 +261,10 @@ button {
   opacity: 0;
   pointer-events: none;
   white-space: nowrap;
+  text-decoration: underline;
+  text-decoration-color: var(--accent-text);
+  text-decoration-thickness: .055em;
+  text-underline-offset: .12em;
 }
 
 .magic-char-target,
