@@ -44,7 +44,8 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin);
         <nav class="main-nav" aria-label="Main navigation">
           <a href={sitePath()}>Home</a>
           <a href={sitePath('#experience')}>Experience</a>
-          <a href={sitePath('#write-ups')}>Write-ups</a>
+          <a href={sitePath('#cves')}>Published CVEs</a>
+          <a href={sitePath('#write-ups')}>CTF Write-ups</a>
           <a href={sitePath('#projects')}>Projects</a>
           <a href={sitePath('#achievements')}>Achievements</a>
           <a href={sitePath('#certificates')}>Certificates</a>

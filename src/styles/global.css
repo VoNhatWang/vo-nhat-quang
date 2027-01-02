@@ -729,9 +729,14 @@ html.lightbox-open { overflow: hidden; }
   place-items: center;
 }
 
-.image-lightbox::backdrop {
+.image-lightbox[open]::backdrop {
   background: rgba(3, 5, 4, .88);
   backdrop-filter: blur(4px);
+  animation: lightbox-backdrop-in 220ms ease both;
+}
+
+.image-lightbox[open] .image-lightbox-image {
+  animation: lightbox-image-in 280ms cubic-bezier(.22, .68, .28, 1) both;
 }
 
 .image-lightbox-image {
@@ -892,6 +897,16 @@ html.lightbox-open { overflow: hidden; }
   }
 }
 
+@keyframes lightbox-image-in {
+  from { scale: .94; opacity: 0; }
+  to { scale: 1; opacity: 1; }
+}
+
+@keyframes lightbox-backdrop-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
 @keyframes title-sweep {
   0% { translate: 0 -94%; opacity: 0; }
   13%, 79% { opacity: .58; }
@@ -914,7 +929,10 @@ html.lightbox-open { overflow: hidden; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { transition: none !important; }
+  *, *::before, *::after {
+    transition: none !important;
+    animation: none !important;
+  }
 }
 
 @media (max-width: 56rem) {
