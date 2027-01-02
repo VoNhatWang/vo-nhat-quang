@@ -6,7 +6,7 @@ date: 2026-12-20
 order: 1
 ---
 
-## Challenge: click2flag (Easy)
+## I. click2flag (Easy)
 
 ### 1. Tổng quan
 
@@ -50,7 +50,7 @@ Mỗi một lần dùng POST `/api/sync` thì server sẽ tạo ra một `receip
 
 ---
 
-## Challenge: PorschePayday (Easy)
+## II. PorschePayday (Easy)
 
 ### 1. Tổng quan
 
@@ -168,7 +168,7 @@ Bây giờ đã có đủ thông tin cần thiết để mua xe, ta sẽ truy c�
 
 ---
 
-## Challenge: pika2 (Medium)
+## III. pika2 (Medium)
 
 ### 1. Tổng quan
 
@@ -267,7 +267,7 @@ Sử dụng lệnh `nl` ([Number lines of files](https://linuxcommand.org/lc3_ma
 
 ---
 
-## Challenge: Đan Các (Medium)
+## IV. Đan Các (Medium)
 
 ### 1. Tổng quan
 
@@ -334,7 +334,7 @@ return send_file(os.path.join(session_dir, 'backup.tar'), as_attachment=True, do
 
 ---
 
-## Challenge: Ghost Admin (Medium)
+## V. Ghost Admin (Medium)
 
 ### 1. Tổng quan
 
@@ -510,7 +510,7 @@ Dùng output này để truyền vào input thì ta sẽ được flag.
 ---
 
 
-## Challenge: screening (Hard)
+## VI. screening (Hard)
 
 ### 1. Tổng quan
 
