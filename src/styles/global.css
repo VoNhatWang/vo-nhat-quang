@@ -709,6 +709,13 @@ a.award-feature:hover {
 
 .article-toc .article-toc-sub a:hover { color: var(--accent-text); }
 
+.article-copy p,
+.article-copy li,
+.article-copy blockquote {
+  text-align: justify;
+  text-justify: inter-word;
+}
+
 .project-detail .article-copy > :first-child { margin-top: 0; }
 
 .project-detail .article-copy h2 {
