@@ -9,6 +9,12 @@ export default defineConfig({
   site: 'https://vonhatwang.github.io',
   base,
   output: 'static',
+  trailingSlash: 'always',
+  compressHTML: true,
+  prefetch: {
+    prefetchAll: true,
+    defaultStrategy: 'hover',
+  },
   redirects: {
     '/achievements/wangdefender': `${base}/#achievements`,
   },

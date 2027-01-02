@@ -1,0 +1,22 @@
+---
+import EmptyState from './EmptyState.astro';
+import { certificates } from '../data/records';
+---
+
+{
+  certificates.length ? (
+    <ul class="entry-list" role="list">
+      {certificates.map(({ title, issuer, issued, url }) => (
+        <li class="certificate-entry">
+          <div>
+            <span class="entry-title">{title}</span>
+            <span class="entry-description">{issuer} · {issued}</span>
+          </div>
+          {url && <a class="text-link" href={url}>Verify <span class="arrow" aria-hidden="true">↗</span></a>}
+        </li>
+      ))}
+    </ul>
+  ) : (
+    <EmptyState message="No certificates listed yet." />
+  )
+}

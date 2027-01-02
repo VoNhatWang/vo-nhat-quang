@@ -1,0 +1,24 @@
+---
+import EmptyState from './EmptyState.astro';
+import { cves } from '../data/records';
+---
+
+{
+  cves.length ? (
+    <ul class="entry-list" role="list">
+      {cves.map(({ cve, title, url }) => (
+        <li>
+          <a class="entry-link" href={url}>
+            <span class="entry-main">
+              <span class="meta-label entry-category">{cve}</span>
+              <span class="entry-title">{title}</span>
+            </span>
+            <span class="entry-arrow arrow" aria-hidden="true">↗</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  ) : (
+    <EmptyState message="No published CVEs listed yet." />
+  )
+}

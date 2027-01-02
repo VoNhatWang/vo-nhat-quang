@@ -8,7 +8,6 @@ import { profile } from '../data/profile';
 import { sitePath } from '../lib/routes';
 
 interface Props {
-  title?: string;
   description?: string;
   noindex?: boolean;
   fullWidth?: boolean;
@@ -27,12 +26,17 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin);
     <meta name="color-scheme" content="dark" />
     <meta name="theme-color" content="#090b0a" />
     <meta name="description" content={description} />
+    <meta name="author" content={profile.name} />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="generator" content={Astro.generator} />
     {noindex && <meta name="robots" content="noindex" />}
     {!noindex && <link rel="canonical" href={canonical} />}
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={profile.name} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary" />
     <link rel="icon" href={sitePath('favicon.svg')} type="image/svg+xml" sizes="any" />
     <link rel="sitemap" href={sitePath('sitemap-index.xml')} />
     <title>{pageTitle}</title>
@@ -64,7 +68,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin);
         {!noindex && <VisitCounter />}
       </div>
     </footer>
-    <button class="back-to-top" type="button" data-back-to-top aria-label="Back to top">
+    <button class="back-to-top" type="button" data-back-to-top aria-label="Back to top" tabindex="-1">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
         <path d="M12 19V5M5 12l7-7 7 7" />
       </svg>
@@ -74,9 +78,9 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin);
 
 <script>
   const backToTop = document.querySelector<HTMLButtonElement>('[data-back-to-top]');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   if (backToTop) {
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const updateVisibility = () => {
       const visible = window.scrollY > 420;
       backToTop.classList.toggle('is-visible', visible);
@@ -89,25 +93,29 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin);
     let scrollFrame: number | undefined;
 
     const cancelScroll = () => {
-      if (scrollFrame !== undefined) {
-        cancelAnimationFrame(scrollFrame);
-        scrollFrame = undefined;
-      }
+      if (scrollFrame === undefined) return;
+      cancelAnimationFrame(scrollFrame);
+      scrollFrame = undefined;
     };
 
     window.addEventListener('wheel', cancelScroll, { passive: true });
     window.addEventListener('touchstart', cancelScroll, { passive: true });
+    window.addEventListener('keydown', (event) => {
+      if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(event.key)) {
+        cancelScroll();
+      }
+    });
 
     backToTop.addEventListener('click', () => {
       const start = window.scrollY;
       if (start <= 0) return;
 
+      cancelScroll();
       if (reducedMotion.matches) {
         window.scrollTo({ top: 0, behavior: 'instant' });
         return;
       }
 
-      cancelScroll();
       const duration = Math.min(2000, Math.max(1500, start * 0.85));
       const startTime = performance.now();
       const easeOutCubic = (progress: number) => 1 - Math.pow(1 - progress, 3);
@@ -127,5 +135,29 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin);
 
       scrollFrame = requestAnimationFrame(step);
     });
+  }
+
+  if (!reducedMotion.matches && 'IntersectionObserver' in window) {
+    const revealTargets = new Set<Element>(document.querySelectorAll('[data-reveal]'));
+    for (const child of document.querySelectorAll('.article-copy > *')) {
+      child.setAttribute('data-reveal', '');
+      revealTargets.add(child);
+    }
+
+    if (revealTargets.size > 0) {
+      const observer = new IntersectionObserver((entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          entry.target.classList.remove('reveal-pending');
+          observer.unobserve(entry.target);
+        }
+      }, { rootMargin: '0px 0px -5% 0px', threshold: 0.04 });
+
+      for (const target of revealTargets) {
+        if (target.getBoundingClientRect().top < window.innerHeight) continue;
+        target.classList.add('reveal-pending');
+        observer.observe(target);
+      }
+    }
   }
 </script>

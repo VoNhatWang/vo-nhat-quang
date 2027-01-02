@@ -24,12 +24,14 @@ html {
   background: var(--canvas);
   color: var(--ink);
   scroll-padding-top: 5rem;
+  scrollbar-gutter: stable;
 }
 
 body {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
+  overflow-x: clip;
   font: 1rem/1.58 var(--sans);
 }
 
@@ -488,8 +490,7 @@ button {
   transition: border-color 180ms ease, background-color 180ms ease;
 }
 
-.entry-link:hover,
-a.award-feature:hover {
+.entry-link:hover {
   border-color: var(--muted);
   background: var(--surface-hover);
 }
@@ -570,6 +571,7 @@ a.award-feature:hover {
 }
 
 .certificate-entry {
+  flex-wrap: wrap;
   justify-content: space-between;
   border: 1px solid var(--border);
 }
@@ -989,35 +991,49 @@ html.lightbox-open { overflow: hidden; }
   .header-inner {
     width: calc(100% - 1.25rem);
     min-height: 3.45rem;
+    padding-block: .15rem;
   }
 
   .main-nav {
-    column-gap: clamp(.36rem, 2vw, .9rem);
-    font-size: .82rem;
+    column-gap: clamp(.35rem, 2vw, .9rem);
+    row-gap: 0;
+    font-size: .8rem;
   }
+
+  .main-nav a { min-height: 2.25rem; }
 
   .hero-inner { padding-block: 3.2rem 3.05rem; }
   .hero-grid { background-size: 2.2rem 2.2rem; }
   .hero-code-column:nth-child(even) { display: none; }
   .article-layout { grid-template-columns: minmax(0, 1fr); }
-  .article-toc { position: static; }
+  .article-toc { position: static; max-width: 100%; overflow-x: auto; }
+  .article-toc a { font-size: .84rem; }
+  .article-toc .article-toc-sub a { font-size: .8rem; }
+
+  .image-lightbox { padding: 3.5rem; }
+  .image-lightbox-close {
+    top: .65rem;
+    right: .65rem;
+    width: 2.5rem;
+    height: 2.5rem;
+    font-size: 1.45rem;
+  }
 }
 
 @media (max-width: 29rem) {
-  .home-hero h1 { font-size: clamp(2.35rem, 10.35vw, 3rem); }
+  .home-hero h1 { font-size: clamp(2rem, 10.35vw, 2.7rem); }
+  .hero-code-column:nth-child(3n + 1) { display: none; }
   .entry-link { grid-template-columns: minmax(0, 1fr); }
   .entry-tail { justify-content: space-between; }
   .award-feature { gap: .68rem; }
   .award-feature p { font-size: .83rem; }
   .award-rank { min-width: 2.6rem; min-height: 1.85rem; }
+  .platform-rail { gap: .1rem; }
 }
-
-@media (max-width: 23rem) {
-  .award-feature .entry-arrow { width: 1.95rem; height: 1.95rem; }
-}
-
 
 @media (max-width: 21rem) {
-  .main-nav { column-gap: .25rem; font-size: .76rem; }
+  .main-nav { column-gap: .25rem; font-size: .74rem; }
   .hero-role { font-size: 1rem; }
+  .image-lightbox { padding: 3.15rem; }
+  .image-lightbox-close { width: 2.3rem; height: 2.3rem; }
 }

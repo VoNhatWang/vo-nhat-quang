@@ -1,20 +1,16 @@
 ---
-import { wangDefender } from '../../data/profile';
+import AchievementList from '../../components/AchievementList.astro';
+import PageHeading from '../../components/PageHeading.astro';
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import { sitePath } from '../../lib/routes';
 ---
 
-<SiteLayout title="Achievements" description="Competitions, awards, and recognition.">
-  <div class="page-heading">
-    <a class="text-link" href={sitePath()}><span aria-hidden="true">←</span> Home</a>
-    <h1>Achievements</h1>
-    <p>Competitions, awards, and recognition.</p>
-  </div>
-  <div class="award-feature">
-    <span class="award-rank" aria-hidden="true">3rd</span>
-    <div>
-      <h3>{wangDefender.competition}</h3>
-      <p><span class="sr-only">{wangDefender.award} · </span>Project: {wangDefender.name} - {wangDefender.title}.</p>
-    </div>
-  </div>
+<SiteLayout description="Competitions, awards, and recognition.">
+  <PageHeading
+    title="Achievements"
+    description="Competitions, awards, and recognition."
+    backHref={sitePath()}
+    backLabel="Home"
+  />
+  <div data-reveal><AchievementList /></div>
 </SiteLayout>

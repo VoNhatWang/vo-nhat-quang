@@ -1,0 +1,11 @@
+---
+import { wangDefender } from '../data/profile';
+---
+
+<div class="award-feature">
+  <span class="award-rank" aria-hidden="true">{wangDefender.rank}</span>
+  <div>
+    <h3>{wangDefender.competition}</h3>
+    <p><span class="sr-only">{wangDefender.award} · </span>Project: {wangDefender.name} - {wangDefender.title}.</p>
+  </div>
+</div>
