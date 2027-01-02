@@ -57,12 +57,10 @@ export const websiteSchema: JsonLd = {
 export function webPageSchema({
   pathname,
   description,
-  name = SITE_NAME,
   type = 'WebPage',
 }: {
   pathname: string;
   description: string;
-  name?: string;
   type?: string;
 }): JsonLd {
   const url = absolutePath(pathname);
@@ -70,7 +68,7 @@ export function webPageSchema({
     '@type': type,
     '@id': `${url}#webpage`,
     url,
-    name,
+    name: SITE_NAME,
     description,
     inLanguage: 'en',
     isPartOf: { '@id': WEBSITE_ID },

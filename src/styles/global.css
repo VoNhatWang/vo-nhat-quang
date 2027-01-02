@@ -702,6 +702,11 @@ button {
 .article-copy blockquote {
   text-align: justify;
   text-justify: inter-word;
+  text-align-last: left;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  hyphenate-limit-chars: 7 4 3;
+  text-wrap: pretty;
 }
 
 .project-detail .article-copy > :first-child { margin-top: 0; }

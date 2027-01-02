@@ -17,7 +17,6 @@ import {
 } from '../lib/seo';
 
 interface Props {
-  title?: string;
   description?: string;
   noindex?: boolean;
   fullWidth?: boolean;
@@ -27,7 +26,6 @@ interface Props {
 }
 
 const {
-  title,
   description = profile.description,
   noindex = false,
   fullWidth = false,
@@ -35,13 +33,13 @@ const {
   publishedTime,
   schema,
 } = Astro.props;
-const pageTitle = title ? `${title} | ${SITE_NAME}` : SITE_NAME;
+const pageTitle = SITE_NAME;
 const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin);
 const pageType = Astro.url.pathname === sitePath() ? 'ProfilePage' : 'WebPage';
 const schemaNodes: JsonLd[] = [
   websiteSchema,
   personSchema,
-  webPageSchema({ pathname: Astro.url.pathname, description, name: pageTitle, type: pageType }),
+  webPageSchema({ pathname: Astro.url.pathname, description, type: pageType }),
 ];
 if (schema) schemaNodes.push(...(Array.isArray(schema) ? schema : [schema]));
 const jsonLd = serializeJsonLd(schemaNodes);
