@@ -1,14 +1,35 @@
 ---
 import PageHeading from '../../components/PageHeading.astro';
 import ProjectList from '../../components/ProjectList.astro';
+import { projects } from '../../data/profile';
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import { sitePath } from '../../lib/routes';
+import { breadcrumbSchema, collectionSchema } from '../../lib/seo';
+
+const description = 'Selected projects and experiments.';
 ---
 
-<SiteLayout description="Selected projects and experiments.">
+<SiteLayout
+  description={description}
+  schema={[
+    breadcrumbSchema([
+      { name: 'Home' },
+      { name: 'Projects', path: 'projects/' },
+    ]),
+    collectionSchema({
+      pathname: sitePath('projects/'),
+      name: 'Projects',
+      description,
+      items: projects.map((project) => ({
+        name: project.name,
+        ...(project.external ? { url: project.href } : { path: project.href }),
+      })),
+    }),
+  ]}
+>
   <PageHeading
     title="Projects"
-    description="Selected projects and experiments."
+    description={description}
     backHref={sitePath()}
     backLabel="Home"
   />

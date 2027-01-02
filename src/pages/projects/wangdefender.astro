@@ -3,9 +3,21 @@ import PageHeading from '../../components/PageHeading.astro';
 import { wangDefender } from '../../data/profile';
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import { sitePath } from '../../lib/routes';
+import { breadcrumbSchema, projectSchema } from '../../lib/seo';
 ---
 
-<SiteLayout description={wangDefender.description}>
+<SiteLayout
+  description={wangDefender.description}
+  ogType="article"
+  schema={[
+    breadcrumbSchema([
+      { name: 'Home' },
+      { name: 'Projects', path: 'projects/' },
+      { name: wangDefender.name, path: 'projects/wangdefender/' },
+    ]),
+    projectSchema(),
+  ]}
+>
   <div class="project-detail">
     <PageHeading
       title={wangDefender.name}

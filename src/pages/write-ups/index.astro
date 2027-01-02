@@ -3,12 +3,31 @@ import PageHeading from '../../components/PageHeading.astro';
 import WriteupList from '../../components/WriteupList.astro';
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import { sitePath } from '../../lib/routes';
+import { breadcrumbSchema, collectionSchema } from '../../lib/seo';
 import { getWriteups } from '../../lib/writeups';
 
+const description = 'Write-ups and lessons from web security CTF challenges.';
 const writeups = await getWriteups();
 ---
 
-<SiteLayout description="Write-ups and lessons from web security CTF challenges.">
+<SiteLayout
+  description={description}
+  schema={[
+    breadcrumbSchema([
+      { name: 'Home' },
+      { name: 'CTF Write-ups', path: 'write-ups/' },
+    ]),
+    collectionSchema({
+      pathname: sitePath('write-ups/'),
+      name: 'CTF Write-ups',
+      description,
+      items: writeups.map((entry) => ({
+        name: entry.data.title,
+        path: `write-ups/${entry.id}/`,
+      })),
+    }),
+  ]}
+>
   <PageHeading
     title="CTF Write-ups"
     description="Notes from web security CTF challenges."

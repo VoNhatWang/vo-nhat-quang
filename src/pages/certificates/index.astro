@@ -1,14 +1,35 @@
 ---
 import CertificateList from '../../components/CertificateList.astro';
 import PageHeading from '../../components/PageHeading.astro';
+import { certificates } from '../../data/records';
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import { sitePath } from '../../lib/routes';
+import { absoluteUrl, breadcrumbSchema, collectionSchema } from '../../lib/seo';
+
+const description = 'Professional certificates and completed programs.';
 ---
 
-<SiteLayout description="Professional certificates and completed programs.">
+<SiteLayout
+  description={description}
+  schema={[
+    breadcrumbSchema([
+      { name: 'Home' },
+      { name: 'Certificates', path: 'certificates/' },
+    ]),
+    collectionSchema({
+      pathname: sitePath('certificates/'),
+      name: 'Certificates',
+      description,
+      items: certificates.map(({ title, url }) => ({
+        name: title,
+        url: url ?? absoluteUrl('certificates/'),
+      })),
+    }),
+  ]}
+>
   <PageHeading
     title="Certificates"
-    description="Professional certificates and completed programs."
+    description={description}
     backHref={sitePath()}
     backLabel="Home"
   />

@@ -5,6 +5,7 @@ import { render } from 'astro:content';
 import PageHeading from '../../components/PageHeading.astro';
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import { sitePath } from '../../lib/routes';
+import { articleSchema, breadcrumbSchema } from '../../lib/seo';
 import { getWriteups } from '../../lib/writeups';
 
 export const getStaticPaths = (async () => {
@@ -18,7 +19,19 @@ const { Content, headings } = await render(entry);
 const sections = headings.filter(({ depth }) => depth === 2);
 ---
 
-<SiteLayout description={entry.data.description}>
+<SiteLayout
+  description={entry.data.description}
+  ogType="article"
+  publishedTime={entry.data.date?.toISOString()}
+  schema={[
+    breadcrumbSchema([
+      { name: 'Home' },
+      { name: 'CTF Write-ups', path: 'write-ups/' },
+      { name: entry.data.title, path: `write-ups/${entry.id}/` },
+    ]),
+    articleSchema(entry),
+  ]}
+>
   <PageHeading
     title={entry.data.title}
     description={entry.data.description}

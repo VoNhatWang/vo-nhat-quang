@@ -6,6 +6,7 @@ const writeupSchema = z.object({
   title: z.string().min(1),
   description: z.string().min(1),
   challengeCount: z.number().int().positive().optional(),
+  date: z.coerce.date().optional(),
   order: z.number().int().default(0),
 });
 

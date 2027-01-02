@@ -1,14 +1,35 @@
 ---
 import CveList from '../../components/CveList.astro';
 import PageHeading from '../../components/PageHeading.astro';
+import { cves } from '../../data/records';
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import { sitePath } from '../../lib/routes';
+import { breadcrumbSchema, collectionSchema } from '../../lib/seo';
+
+const description = 'Responsibly disclosed and published security vulnerabilities.';
 ---
 
-<SiteLayout description="Responsibly disclosed and published security vulnerabilities.">
+<SiteLayout
+  description={description}
+  schema={[
+    breadcrumbSchema([
+      { name: 'Home' },
+      { name: 'Published CVEs', path: 'cves/' },
+    ]),
+    collectionSchema({
+      pathname: sitePath('cves/'),
+      name: 'Published CVEs',
+      description,
+      items: cves.map(({ cve, title, url }) => ({
+        name: `${cve} — ${title}`,
+        url,
+      })),
+    }),
+  ]}
+>
   <PageHeading
     title="Published CVEs"
-    description="Responsibly disclosed and published security vulnerabilities."
+    description={description}
     backHref={sitePath()}
     backLabel="Home"
   />

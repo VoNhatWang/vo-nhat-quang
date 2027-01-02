@@ -23,7 +23,7 @@ const platforms = [
       platforms.map(({ name, href, Icon, image }) => (
         <li>
           {href ? (
-            <a class="platform-link" href={href} aria-label={name}>
+            <a class="platform-link" href={href} aria-label={name} rel="me noopener noreferrer">
               {Icon && <Icon aria-hidden="true" focusable="false" />}
               {image && <img src={image} width="19" height="19" alt="" />}
               <span class="platform-tooltip" aria-hidden="true">{name}</span>
