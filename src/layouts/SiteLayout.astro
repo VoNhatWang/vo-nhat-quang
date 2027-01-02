@@ -44,9 +44,10 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin);
         <nav class="main-nav" aria-label="Main navigation">
           <a href={sitePath()}>Home</a>
           <a href={sitePath('#experience')}>Experience</a>
-          <a href={sitePath('write-ups/')}>Write-ups</a>
+          <a href={sitePath('#write-ups')}>Write-ups</a>
           <a href={sitePath('#projects')}>Projects</a>
           <a href={sitePath('#achievements')}>Achievements</a>
+          <a href={sitePath('#certificates')}>Certificates</a>
         </nav>
       </div>
     </header>
@@ -62,5 +63,37 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin);
         {!noindex && <VisitCounter />}
       </div>
     </footer>
+    <button class="back-to-top" type="button" data-back-to-top data-home={sitePath()} aria-label="Back to home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+        <path d="M12 19V5M5 12l7-7 7 7" />
+      </svg>
+    </button>
   </body>
 </html>
+
+<script>
+  const backToTop = document.querySelector<HTMLButtonElement>('[data-back-to-top]');
+
+  if (backToTop) {
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const homeUrl = new URL(backToTop.dataset.home ?? '/', window.location.origin);
+    const updateVisibility = () => {
+      const visible = window.scrollY > 420;
+      backToTop.classList.toggle('is-visible', visible);
+      backToTop.tabIndex = visible ? 0 : -1;
+    };
+
+    window.addEventListener('scroll', updateVisibility, { passive: true });
+    updateVisibility();
+
+    backToTop.addEventListener('click', () => {
+      const currentPath = window.location.pathname.replace(/\/$/, '');
+      const homePath = homeUrl.pathname.replace(/\/$/, '');
+      if (currentPath === homePath) {
+        window.scrollTo({ top: 0, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
+      } else {
+        window.location.href = homeUrl.href;
+      }
+    });
+  }
+</script>

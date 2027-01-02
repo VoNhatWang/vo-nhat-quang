@@ -691,6 +691,15 @@ a.award-feature:hover {
   accent-color: var(--accent-fill);
 }
 
+.project-detail {
+  width: 100%;
+  max-width: 48rem;
+  margin-inline: auto;
+}
+
+.project-detail .page-heading { max-width: none; }
+.project-detail .article-copy { max-width: none; }
+
 .project-article {
   border-top: 1px solid var(--border);
   padding-top: 1.6rem;
@@ -701,13 +710,23 @@ a.award-feature:hover {
 html.lightbox-open { overflow: hidden; }
 
 .image-lightbox {
-  max-width: 94vw;
-  max-height: 92vh;
-  padding: 0;
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: clamp(3.75rem, 7vw, 5rem);
   border: 0;
   background: transparent;
   color: var(--ink);
-  overflow: visible;
+  overflow: hidden;
+}
+
+.image-lightbox[open] {
+  display: grid;
+  place-items: center;
 }
 
 .image-lightbox::backdrop {
@@ -715,20 +734,13 @@ html.lightbox-open { overflow: hidden; }
   backdrop-filter: blur(4px);
 }
 
-.image-lightbox-frame {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: fit-content;
-  max-width: 94vw;
-}
-
 .image-lightbox-image {
   display: block;
   width: auto;
   height: auto;
-  max-width: 94vw;
-  max-height: 88vh;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
   border: 1px solid var(--border);
   border-radius: .55rem;
   background: var(--canvas);
@@ -736,8 +748,8 @@ html.lightbox-open { overflow: hidden; }
 
 .image-lightbox-close {
   position: absolute;
-  top: .6rem;
-  right: .6rem;
+  top: clamp(.75rem, 2vw, 1.25rem);
+  right: clamp(.75rem, 2vw, 1.25rem);
   display: grid;
   place-items: center;
   width: 2.75rem;
@@ -756,6 +768,46 @@ html.lightbox-open { overflow: hidden; }
 .image-lightbox-close:focus-visible {
   background: var(--surface-hover);
   color: var(--accent-text);
+}
+
+.back-to-top {
+  position: fixed;
+  z-index: 4;
+  right: clamp(1rem, 3vw, 2rem);
+  bottom: clamp(1rem, 3vw, 2rem);
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--border);
+  border-radius: .4rem;
+  background: var(--raised);
+  color: var(--ink);
+  box-shadow: 0 .35rem 1rem rgba(0, 0, 0, .35);
+  opacity: 0;
+  visibility: hidden;
+  translate: 0 .75rem;
+  pointer-events: none;
+  transition: opacity 220ms ease, translate 220ms ease, visibility 220ms ease, background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+.back-to-top.is-visible {
+  opacity: 1;
+  visibility: visible;
+  translate: 0 0;
+  pointer-events: auto;
+}
+
+.back-to-top:hover,
+.back-to-top:focus-visible {
+  border-color: var(--muted);
+  background: var(--surface-hover);
+  color: var(--accent-text);
+}
+
+.back-to-top svg {
+  width: 1.15rem;
+  height: 1.15rem;
 }
 
 .site-footer {
