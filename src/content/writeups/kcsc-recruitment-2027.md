@@ -6,7 +6,7 @@ date: 2026-12-20
 order: 1
 ---
 
-## I. click2flag (Easy)
+## Click2flag (Easy)
 
 ### 1. Tổng quan
 
@@ -50,7 +50,7 @@ Mỗi một lần dùng POST `/api/sync` thì server sẽ tạo ra một `receip
 
 ---
 
-## II. PorschePayday (Easy)
+## PorschePayday (Easy)
 
 ### 1. Tổng quan
 
@@ -168,7 +168,7 @@ Bây giờ đã có đủ thông tin cần thiết để mua xe, ta sẽ truy c�
 
 ---
 
-## III. pika2 (Medium)
+## Pika2 (Medium)
 
 ### 1. Tổng quan
 
@@ -267,7 +267,7 @@ Sử dụng lệnh `nl` ([Number lines of files](https://linuxcommand.org/lc3_ma
 
 ---
 
-## IV. Đan Các (Medium)
+## Đan Các (Medium)
 
 ### 1. Tổng quan
 
@@ -334,7 +334,7 @@ return send_file(os.path.join(session_dir, 'backup.tar'), as_attachment=True, do
 
 ---
 
-## V. Ghost Admin (Medium)
+## Ghost Admin (Medium)
 
 ### 1. Tổng quan
 
@@ -510,7 +510,7 @@ Dùng output này để truyền vào input thì ta sẽ được flag.
 ---
 
 
-## VI. screening (Hard)
+## Screening (Hard)
 
 ### 1. Tổng quan
 
