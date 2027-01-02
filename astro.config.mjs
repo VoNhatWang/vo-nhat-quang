@@ -54,15 +54,7 @@ function addTextBreaks(text) {
     buffer += character;
 
     if (
-      (character === '/' ||
-        character === '_' ||
-        character === '-' ||
-        character === '=' ||
-        character === '(' ||
-        character === ')' ||
-        character === ',' ||
-        character === ';' ||
-        character === ':') &&
+      (character === '/' || character === '_' || character === '-' || character === '=') &&
       index < text.length - 1 &&
       !/\s/.test(text[index + 1])
     ) {

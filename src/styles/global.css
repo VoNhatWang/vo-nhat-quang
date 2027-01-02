@@ -702,6 +702,7 @@ button {
 .article-copy blockquote {
   text-align: justify;
   text-justify: inter-word;
+  text-justify: inter-character;
   text-align-last: left;
   hyphens: manual;
   -webkit-hyphens: manual;
@@ -709,10 +710,6 @@ button {
 
 .article-copy .break-anywhere {
   word-break: break-all;
-}
-
-.article-copy a.break-anywhere {
-  display: block;
 }
 
 .project-detail .article-copy > :first-child { margin-top: 0; }
