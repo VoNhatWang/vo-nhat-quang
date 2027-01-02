@@ -134,9 +134,19 @@ const ogImageAlt = `${profile.name} — ${profile.role}`;
   }
 
   const backToTop = document.querySelector<HTMLButtonElement>('[data-back-to-top]');
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const reducedMotion = window.matchMedia
+    ? window.matchMedia('(prefers-reduced-motion: reduce)')
+    : { matches: false };
 
   if (backToTop) {
+    const scrollToInstant = (top: number) => {
+      try {
+        window.scrollTo({ top, behavior: 'instant' });
+      } catch {
+        window.scrollTo(0, top);
+      }
+    };
+
     const updateVisibility = () => {
       const visible = window.scrollY > 420;
       backToTop.classList.toggle('is-visible', visible);
@@ -168,7 +178,7 @@ const ogImageAlt = `${profile.name} — ${profile.role}`;
 
       cancelScroll();
       if (reducedMotion.matches) {
-        window.scrollTo({ top: 0, behavior: 'instant' });
+        scrollToInstant(0);
         return;
       }
 
@@ -178,10 +188,7 @@ const ogImageAlt = `${profile.name} — ${profile.role}`;
 
       const step = (now: number) => {
         const progress = Math.max(0, Math.min((now - startTime) / duration, 1));
-        window.scrollTo({
-          top: Math.round(start * (1 - easeOutCubic(progress))),
-          behavior: 'instant',
-        });
+        scrollToInstant(Math.round(start * (1 - easeOutCubic(progress))));
         if (progress < 1) {
           scrollFrame = requestAnimationFrame(step);
         } else {

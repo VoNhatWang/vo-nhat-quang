@@ -1,6 +1,6 @@
 ---
 title: KCSC Recruitment 2027
-description: Six web security challenges from KCSC Club's recruitment for new members.
+description: Web security challenges from KCSC Club's recruitment for new members.
 challengeCount: 6
 date: 2026-12-20
 order: 1

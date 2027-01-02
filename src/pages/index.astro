@@ -126,10 +126,9 @@ const nameCharacters = Array.from(profile.name);
 </SiteLayout>
 
 <script>
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const magicTitle = document.querySelector<HTMLElement>('[data-magic-title]');
 
-  if (magicTitle && !reducedMotion.matches) {
+  if (magicTitle) {
     const chars = Array.from(magicTitle.querySelectorAll<HTMLElement>('.magic-char:not(.magic-char-space)'));
     const scrambleEls = chars.map((char) => char.querySelector<HTMLElement>('.magic-char-scramble'));
     const glyphs = '0123456789#%&*+<>/\\=?XKNV';
@@ -143,6 +142,7 @@ const nameCharacters = Array.from(profile.name);
     let lastStep = -1;
 
     if (chars.length > 0) {
+      document.documentElement.classList.add('magic-ready');
       const tick = (now: number) => {
         const elapsed = now - start;
         const step = Math.floor(elapsed / 60);

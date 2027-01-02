@@ -48,7 +48,7 @@ export const projects: ProjectEntry[] = [
     name: wangDefender.name,
     description: wangDefender.summary,
     href: 'projects/wangdefender/',
-    meta: 'Detail',
+    meta: 'Details',
   },
   {
     name: 'Portfolio',
