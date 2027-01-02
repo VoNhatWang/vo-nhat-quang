@@ -134,9 +134,6 @@ const ogImageAlt = `${profile.name} — ${profile.role}`;
   }
 
   const backToTop = document.querySelector<HTMLButtonElement>('[data-back-to-top]');
-  const reducedMotion = window.matchMedia
-    ? window.matchMedia('(prefers-reduced-motion: reduce)')
-    : { matches: false };
 
   if (backToTop) {
     const scrollToInstant = (top: number) => {
@@ -177,10 +174,6 @@ const ogImageAlt = `${profile.name} — ${profile.role}`;
       if (start <= 0) return;
 
       cancelScroll();
-      if (reducedMotion.matches) {
-        scrollToInstant(0);
-        return;
-      }
 
       const duration = Math.min(2000, Math.max(1500, start * 0.85));
       const startTime = performance.now();
@@ -200,7 +193,7 @@ const ogImageAlt = `${profile.name} — ${profile.role}`;
     });
   }
 
-  if (!reducedMotion.matches && 'IntersectionObserver' in window) {
+  if ('IntersectionObserver' in window) {
     const revealTargets = new Set<Element>(document.querySelectorAll('[data-reveal]'));
     for (const child of document.querySelectorAll('.article-copy > *')) {
       child.setAttribute('data-reveal', '');

@@ -30,9 +30,9 @@
     zoomInButton &&
     zoomOutButton &&
     fitButton &&
-    zoomLevel &&
-    typeof lightbox.showModal === 'function'
+    zoomLevel
   ) {
+    const supportsModal = typeof lightbox.showModal === 'function' && typeof lightbox.close === 'function';
     const MIN_ZOOM = 0.5;
     const MAX_ZOOM = 5;
     const ZOOM_STEP = 1.25;
@@ -46,6 +46,7 @@
       lastMidY: number;
     } | null = null;
     let moved = false;
+    let lastFocused: HTMLElement | null = null;
 
     const clampScale = (value: number) => Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, value));
 
@@ -95,6 +96,7 @@
 
     const openLightbox = (image: HTMLImageElement) => {
       moved = false;
+      lastFocused = document.activeElement instanceof HTMLElement ? document.activeElement : null;
       lightboxImage.src = image.currentSrc || image.src;
       lightboxImage.alt = image.alt;
       if (image.naturalWidth && image.naturalHeight) {
@@ -102,8 +104,25 @@
         lightboxImage.height = image.naturalHeight;
       }
       resetZoom();
-      lightbox.showModal();
       document.documentElement.classList.add('lightbox-open');
+
+      if (supportsModal) {
+        lightbox.showModal();
+      } else {
+        lightbox.setAttribute('open', '');
+        lightbox.classList.add('is-fallback-open');
+        closeButton.focus();
+      }
+    };
+
+    const closeLightbox = () => {
+      if (supportsModal) {
+        lightbox.close();
+      } else {
+        lightbox.removeAttribute('open');
+        lightbox.classList.remove('is-fallback-open');
+        lightbox.dispatchEvent(new Event('close'));
+      }
     };
 
     for (const image of images) {
@@ -123,7 +142,7 @@
       });
     }
 
-    closeButton.addEventListener('click', () => lightbox.close());
+    closeButton.addEventListener('click', closeLightbox);
     zoomOutButton.addEventListener('click', () => zoomAtCenter(state.scale / ZOOM_STEP));
     zoomInButton.addEventListener('click', () => zoomAtCenter(state.scale * ZOOM_STEP));
     fitButton.addEventListener('click', resetZoom);
@@ -220,11 +239,14 @@
         moved = false;
         return;
       }
-      if (event.target === lightbox || event.target === stage) lightbox.close();
+      if (event.target === lightbox || event.target === stage) closeLightbox();
     });
 
     lightbox.addEventListener('keydown', (event) => {
-      if (event.key === '+' || event.key === '=') {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        closeLightbox();
+      } else if (event.key === '+' || event.key === '=') {
         event.preventDefault();
         zoomAtCenter(state.scale * ZOOM_STEP);
       } else if (event.key === '-' || event.key === '_') {
@@ -256,6 +278,9 @@
       lightboxImage.removeAttribute('src');
       lightboxImage.style.transform = '';
       lightboxImage.alt = '';
+      const target = lastFocused;
+      lastFocused = null;
+      target?.focus?.();
     });
   }
 </script>

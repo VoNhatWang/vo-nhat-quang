@@ -1,6 +1,38 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border-width: 0;
+}
+
 :root {
   color-scheme: dark;
   --canvas: #090b0a;
@@ -37,6 +69,7 @@ body {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
+  margin: 0;
   overflow-x: hidden;
   overflow-x: clip;
   font: 1rem/1.58 var(--sans);
@@ -111,6 +144,8 @@ button {
   display: grid;
   align-items: center;
   min-height: 2.75rem;
+  color: inherit;
+  text-decoration: none;
   white-space: nowrap;
 }
 
@@ -186,6 +221,7 @@ button {
   overflow: clip;
   opacity: .32;
   pointer-events: none;
+  -webkit-user-select: none;
   user-select: none;
 }
 
@@ -352,6 +388,7 @@ button {
   height: 2.75rem;
   border-radius: var(--radius-control);
   color: var(--body);
+  text-decoration: none;
   cursor: pointer;
   transition: background-color 160ms ease, color 160ms ease;
 }
@@ -452,6 +489,7 @@ button {
   color: var(--accent-text);
   font-size: .89rem;
   font-weight: 590;
+  text-decoration: none;
   text-underline-offset: .23em;
 }
 
@@ -513,6 +551,11 @@ button {
   overflow: clip;
   padding: var(--card-padding);
   transition: border-color 180ms ease, background-color 180ms ease;
+}
+
+.entry-link {
+  color: inherit;
+  text-decoration: none;
 }
 
 .entry-link:hover {
@@ -727,6 +770,13 @@ button {
   -webkit-hyphens: manual;
 }
 
+.article-copy a {
+  color: var(--accent-text);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
 .article-copy .break-anywhere {
   word-break: break-all;
 }
@@ -777,6 +827,7 @@ html.lightbox-open { overflow: hidden; }
   max-height: none;
   margin: 0;
   padding: 0;
+  display: none;
   border: 0;
   background: transparent;
   color: var(--ink);
@@ -785,6 +836,10 @@ html.lightbox-open { overflow: hidden; }
 
 .image-lightbox[open] {
   display: block;
+}
+
+.image-lightbox.is-fallback-open {
+  background: rgba(3, 5, 4, .88);
 }
 
 .image-lightbox[open]::backdrop {
@@ -804,6 +859,7 @@ html.lightbox-open { overflow: hidden; }
   overflow: hidden;
   touch-action: none;
   cursor: zoom-in;
+  -webkit-user-select: none;
   user-select: none;
 }
 
@@ -825,8 +881,10 @@ html.lightbox-open { overflow: hidden; }
   background: var(--canvas);
   transform-origin: center center;
   will-change: transform;
+  -webkit-user-select: none;
   user-select: none;
   -webkit-user-drag: none;
+  -webkit-touch-callout: none;
   transition: transform 120ms ease;
 }
 
@@ -978,6 +1036,11 @@ html.lightbox-open { overflow: hidden; }
 
 .footer-identity { gap: .2rem 1rem; }
 
+.footer-inner a {
+  color: inherit;
+  text-decoration: none;
+}
+
 .visit-counter {
   display: inline-flex;
   align-items: center;
@@ -1065,17 +1128,6 @@ html.magic-ready [data-magic-title] .magic-char:not(.magic-char-space):not(.is-l
   to { transform: translateY(105%); }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-
-  *, *::before, *::after {
-    transition: none !important;
-    animation: none !important;
-  }
-
-  .hero-code-rain { display: none; }
-  .hero-title-frame::after { display: none; }
-}
 
 @media (max-width: 56rem) {
   .site-wrap { width: min(100% - 3rem, 65rem); }
