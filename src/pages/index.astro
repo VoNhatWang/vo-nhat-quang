@@ -100,6 +100,7 @@ const nameCharacters = Array.from(profile.name);
     <section id="cves" class="portfolio-section" data-reveal aria-labelledby="cves-title">
       <div class="section-heading">
         <h2 id="cves-title">Published CVEs</h2>
+        <a class="text-link" href={sitePath('cves/')}>All CVEs <span class="arrow" aria-hidden="true">→</span></a>
       </div>
       {
         cves.length ? (
@@ -128,7 +129,10 @@ const nameCharacters = Array.from(profile.name);
     </section>
 
     <section id="projects" class="portfolio-section" data-reveal aria-labelledby="projects-title">
-      <div class="section-heading"><h2 id="projects-title">Projects</h2></div>
+      <div class="section-heading">
+        <h2 id="projects-title">Projects</h2>
+        <a class="text-link" href={sitePath('projects/')}>All projects <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
       <ul class="entry-list" role="list">
         <li>
           <a class="entry-link" href={sitePath('projects/wangdefender/')}>
@@ -146,7 +150,7 @@ const nameCharacters = Array.from(profile.name);
           <a class="entry-link" href={`${profile.github}/portfolio`}>
             <span class="entry-main">
               <span class="entry-title">Portfolio</span>
-              <span class="entry-description">A static portfolio built with Astro, TypeScript, and Tailwind CSS.</span>
+              <span class="entry-description">A static portfolio website built with Astro, TypeScript, and Tailwind CSS.</span>
             </span>
             <span class="entry-tail">
               <span class="meta-label">GitHub</span>
@@ -158,7 +162,10 @@ const nameCharacters = Array.from(profile.name);
     </section>
 
     <section id="achievements" class="portfolio-section" data-reveal aria-labelledby="achievements-title">
-      <div class="section-heading"><h2 id="achievements-title">Achievements</h2></div>
+      <div class="section-heading">
+        <h2 id="achievements-title">Achievements</h2>
+        <a class="text-link" href={sitePath('achievements/')}>All achievements <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
       <div class="award-feature">
         <span class="award-rank" aria-hidden="true">3rd</span>
         <div>
@@ -169,7 +176,10 @@ const nameCharacters = Array.from(profile.name);
     </section>
 
     <section id="certificates" class="portfolio-section" data-reveal aria-labelledby="certificates-title">
-      <div class="section-heading"><h2 id="certificates-title">Certificates</h2></div>
+      <div class="section-heading">
+        <h2 id="certificates-title">Certificates</h2>
+        <a class="text-link" href={sitePath('certificates/')}>All certificates <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
       {
         certificates.length ? (
           <ul class="entry-list" role="list">

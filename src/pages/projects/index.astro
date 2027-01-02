@@ -1,0 +1,39 @@
+---
+import { profile, wangDefender } from '../../data/profile';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { sitePath } from '../../lib/routes';
+---
+
+<SiteLayout title="Projects" description="Selected security projects and experiments.">
+  <div class="page-heading">
+    <a class="text-link" href={sitePath()}><span aria-hidden="true">←</span> Home</a>
+    <h1>Projects</h1>
+    <p>Selected security projects and experiments.</p>
+  </div>
+  <ul class="entry-list" role="list">
+    <li>
+      <a class="entry-link" href={sitePath('projects/wangdefender/')}>
+        <span class="entry-main">
+          <span class="entry-title">{wangDefender.name}</span>
+          <span class="entry-description">{wangDefender.summary}</span>
+        </span>
+        <span class="entry-tail">
+          <span class="meta-label">Overview</span>
+          <span class="entry-arrow arrow" aria-hidden="true">→</span>
+        </span>
+      </a>
+    </li>
+    <li>
+      <a class="entry-link" href={`${profile.github}/portfolio`}>
+        <span class="entry-main">
+          <span class="entry-title">Portfolio</span>
+          <span class="entry-description">A static portfolio website built with Astro, TypeScript, and Tailwind CSS.</span>
+        </span>
+        <span class="entry-tail">
+          <span class="meta-label">GitHub</span>
+          <span class="entry-arrow arrow" aria-hidden="true">↗</span>
+        </span>
+      </a>
+    </li>
+  </ul>
+</SiteLayout>

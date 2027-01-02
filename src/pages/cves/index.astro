@@ -1,0 +1,31 @@
+---
+import { cves } from '../../data/records';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { sitePath } from '../../lib/routes';
+
+cves.sort((a, b) => b.cve.localeCompare(a.cve, undefined, { numeric: true }));
+---
+
+<SiteLayout title="Published CVEs" description="Responsibly disclosed and published security vulnerabilities.">
+  <div class="page-heading">
+    <a class="text-link" href={sitePath()}><span aria-hidden="true">←</span> Home</a>
+    <h1>Published CVEs</h1>
+    <p>Responsibly disclosed and published security vulnerabilities.</p>
+  </div>
+  {
+    cves.length ? (
+      <ul class="entry-list" role="list">
+        {cves.map(({ cve, title, url }) => (
+          <li>
+            <a class="entry-link" href={url}>
+              <span class="entry-main"><span class="meta-label entry-category">{cve}</span><span class="entry-title">{title}</span></span>
+              <span class="entry-arrow arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <div class="empty-state"><span class="state-mark" aria-hidden="true">—</span><p>No published CVEs listed yet.</p></div>
+    )
+  }
+</SiteLayout>
