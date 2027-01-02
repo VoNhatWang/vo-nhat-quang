@@ -703,10 +703,16 @@ button {
   text-align: justify;
   text-justify: inter-word;
   text-align-last: left;
-  hyphens: auto;
-  -webkit-hyphens: auto;
-  hyphenate-limit-chars: 7 4 3;
-  text-wrap: pretty;
+  hyphens: manual;
+  -webkit-hyphens: manual;
+}
+
+.article-copy .break-anywhere {
+  word-break: break-all;
+}
+
+.article-copy a.break-anywhere {
+  display: block;
 }
 
 .project-detail .article-copy > :first-child { margin-top: 0; }
@@ -754,7 +760,7 @@ html.lightbox-open { overflow: hidden; }
   max-width: none;
   max-height: none;
   margin: 0;
-  padding: clamp(3.75rem, 7vw, 5rem);
+  padding: 0;
   border: 0;
   background: transparent;
   color: var(--ink);
@@ -762,8 +768,7 @@ html.lightbox-open { overflow: hidden; }
 }
 
 .image-lightbox[open] {
-  display: grid;
-  place-items: center;
+  display: block;
 }
 
 .image-lightbox[open]::backdrop {
@@ -772,9 +777,23 @@ html.lightbox-open { overflow: hidden; }
   animation: lightbox-backdrop-in 220ms ease both;
 }
 
-.image-lightbox[open] .image-lightbox-image {
+.image-lightbox[open] .image-lightbox-stage {
   animation: lightbox-image-in 280ms cubic-bezier(.22, .68, .28, 1) both;
 }
+
+.image-lightbox-stage {
+  position: absolute;
+  inset: clamp(3.75rem, 7vw, 5rem) clamp(1rem, 6vw, 5rem) clamp(5rem, 8vw, 5.75rem);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  touch-action: none;
+  cursor: zoom-in;
+  user-select: none;
+}
+
+.image-lightbox-stage.is-zoomed { cursor: grab; }
+.image-lightbox-stage.is-dragging { cursor: grabbing; }
 
 .image-lightbox-image {
   display: block;
@@ -786,10 +805,75 @@ html.lightbox-open { overflow: hidden; }
   border: 1px solid var(--border);
   border-radius: var(--radius-card);
   background: var(--canvas);
+  transform-origin: center center;
+  will-change: transform;
+  user-select: none;
+  -webkit-user-drag: none;
+  transition: transform 120ms ease;
+}
+
+.image-lightbox-stage.is-dragging .image-lightbox-image { transition: none; }
+
+.image-lightbox-toolbar {
+  position: absolute;
+  z-index: 1;
+  bottom: clamp(.75rem, 2vw, 1.25rem);
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: .35rem;
+  padding: .32rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: color-mix(in srgb, var(--surface) 94%, transparent);
+  box-shadow: 0 .35rem 1rem rgba(0, 0, 0, .35);
+  backdrop-filter: blur(8px);
+  translate: -50% 0;
+}
+
+.image-lightbox-tool {
+  display: grid;
+  place-items: center;
+  width: 2.45rem;
+  height: 2.45rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  background: var(--raised);
+  color: var(--ink);
+  font-size: 1.25rem;
+  line-height: 1;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+.image-lightbox-fit {
+  width: auto;
+  padding-inline: .7rem;
+  font: 600 .78rem var(--mono);
+  letter-spacing: .02em;
+}
+
+.image-lightbox-tool:is(:hover, :focus-visible):not(:disabled) {
+  border-color: var(--muted);
+  background: var(--surface-hover);
+  color: var(--accent-text);
+}
+
+.image-lightbox-tool:disabled {
+  opacity: .4;
+  cursor: default;
+}
+
+.image-lightbox-zoom {
+  min-inline-size: 4rem;
+  color: var(--body);
+  font: 600 .82rem var(--mono);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
 }
 
 .image-lightbox-close {
   position: absolute;
+  z-index: 1;
   top: clamp(.75rem, 2vw, 1.25rem);
   right: clamp(.75rem, 2vw, 1.25rem);
   display: grid;
@@ -1002,7 +1086,18 @@ html.lightbox-open { overflow: hidden; }
   .article-toc a { font-size: .84rem; }
   .article-toc .article-toc-sub a { font-size: .8rem; }
 
-  .image-lightbox { padding: 3.5rem; }
+  .image-lightbox-stage { inset: 3.5rem .75rem 4.5rem; }
+  .image-lightbox-toolbar {
+    bottom: .55rem;
+    gap: .25rem;
+    padding: .25rem;
+  }
+  .image-lightbox-tool {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+  .image-lightbox-fit { padding-inline: .55rem; }
+  .image-lightbox-zoom { min-inline-size: 3.2rem; font-size: .76rem; }
   .image-lightbox-close {
     top: .65rem;
     right: .65rem;
@@ -1024,6 +1119,6 @@ html.lightbox-open { overflow: hidden; }
 @media (max-width: 21rem) {
   .main-nav { column-gap: .25rem; font-size: .74rem; }
   .hero-role { font-size: 1rem; }
-  .image-lightbox { padding: 3.15rem; }
+  .image-lightbox-stage { inset: 3.15rem .5rem 4.25rem; }
   .image-lightbox-close { width: 2.3rem; height: 2.3rem; }
 }

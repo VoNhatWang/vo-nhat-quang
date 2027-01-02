@@ -2,57 +2,101 @@ import sitemap from '@astrojs/sitemap';
 import { satteri } from '@astrojs/markdown-satteri';
 import tailwind from '@tailwindcss/vite';
 import { defineConfig } from 'astro/config';
+import Hypher from 'hypher';
+import hyphenationEn from 'hyphenation.en-us';
 
 const base = '/portfolio';
 const site = 'https://vonhatwang.github.io';
 const siteOrigin = new URL(site).origin;
 
-const breakAfter = new Set(['/', '_', '-', '=', '?', '&', '|', ':', ',', ';', '{', '}', '(', ')', '.']);
+const hyphenator = new Hypher(hyphenationEn);
+const softHyphen = '\u00AD';
+const ignoredTextParents = new Set(['code', 'pre', 'a', 'script', 'style', 'kbd', 'samp']);
 
-// Add zero-width break points inside long inline code, URLs, and technical
-// labels so justified text can fill each line instead of stretching spaces
-// around unbreakable tokens.
-function addWrapOpportunities(text, chunk = true) {
-  const children = [];
+function isIgnoredTextParent(tagName) {
+  return ignoredTextParents.has(tagName) || /^h[1-6]$/.test(tagName);
+}
+
+function hyphenateAsciiWords(text) {
+  return text.replace(/[A-Za-z]{7,}/g, (word) => {
+    if (word === word.toUpperCase()) return word;
+    const parts = hyphenator.hyphenate(word);
+    return parts.length > 1 ? parts.join(softHyphen) : word;
+  });
+}
+
+// Insert soft hyphens into English/technical words and zero-width break points
+// at camelCase boundaries and separators. Vietnamese syllables are already
+// separated by spaces, so they stay intact while borrowed technical terms and
+// inline code become breakable instead of stretching justified lines.
+function addTextBreaks(text) {
+  const nodes = [];
   let buffer = '';
 
   const flush = () => {
     if (!buffer) return;
-    children.push({ type: 'text', value: buffer });
+    nodes.push({ type: 'text', value: hyphenateAsciiWords(buffer) });
     buffer = '';
   };
 
   const addBreak = () => {
     flush();
-    children.push({ type: 'element', tagName: 'wbr', properties: {}, children: [] });
+    nodes.push({ type: 'element', tagName: 'wbr', properties: {}, children: [] });
   };
 
   for (let index = 0; index < text.length; index++) {
     const character = text[index];
-    buffer += character;
 
-    if (character === ' ') {
-      flush();
-      continue;
+    if (index > 0 && /[a-z]/.test(text[index - 1]) && /[A-Z]/.test(character)) {
+      addBreak();
     }
 
-    if (index === text.length - 1) continue;
+    buffer += character;
 
-    if (breakAfter.has(character)) {
-      addBreak();
-    } else if (chunk && buffer.length >= 8) {
+    if (
+      (character === '/' ||
+        character === '_' ||
+        character === '-' ||
+        character === '=' ||
+        character === '(' ||
+        character === ')' ||
+        character === ',' ||
+        character === ';' ||
+        character === ':') &&
+      index < text.length - 1 &&
+      !/\s/.test(text[index + 1])
+    ) {
       addBreak();
     }
   }
 
   flush();
-  return children;
+  return nodes;
 }
 
-const inlineCodeWrap = {
-  name: 'inline-code-wrap',
+function addClass(node, ctx, className) {
+  const existing = node.properties?.className;
+  const classes = new Set();
+
+  if (Array.isArray(existing)) {
+    for (const value of existing) {
+      if (typeof value === 'string') classes.add(value);
+    }
+  } else if (typeof existing === 'string') {
+    for (const value of existing.split(/\s+/)) {
+      if (value) classes.add(value);
+    }
+  }
+
+  if (classes.has(className)) return;
+  classes.add(className);
+  ctx.setProperty(node, 'className', [...classes]);
+}
+
+const contentEnhancements = {
+  name: 'content-enhancements',
   element: {
-    filter: ['code', 'a', 'strong'],
+    filter: ['code', 'a'],
     visit(node, ctx) {
       if (node.tagName === 'a') {
         const href = node.properties?.href;
@@ -75,28 +119,33 @@ const inlineCodeWrap = {
         }
       }
 
-      const parent = ctx.parent(node);
-      if (
-        node.tagName === 'code' &&
-        parent?.type === 'element' &&
-        parent.tagName === 'pre'
-      ) {
-        return;
-      }
-
-      const children = node.children;
-      if (!Array.isArray(children) || children.length === 0 || !children.every((child) => child.type === 'text')) {
-        return;
+      if (node.tagName === 'code') {
+        const parent = ctx.parent(node);
+        if (parent?.type === 'element' && parent.tagName === 'pre') return;
       }
 
       const text = ctx.textContent(node);
-      if (text.length < (node.tagName === 'strong' ? 8 : 16)) return;
+      const canBreakAnywhere =
+        node.tagName === 'code'
+          ? text.length >= 10
+          : !/\s/.test(text) && text.length >= 12;
 
-      const wrapped = addWrapOpportunities(text, node.tagName !== 'strong');
-      if (wrapped.some((child) => child.tagName === 'wbr')) {
-        ctx.setField(node, 'children', wrapped);
-      }
+      if (canBreakAnywhere) addClass(node, ctx, 'break-anywhere');
     },
+  },
+  text(node, ctx) {
+    const value = node.value;
+    if (!value || !value.trim()) return;
+
+    let ancestor = ctx.parent(node);
+    while (ancestor) {
+      if (ancestor.type === 'element' && isIgnoredTextParent(ancestor.tagName)) return;
+      ancestor = ctx.parent(ancestor);
+    }
+
+    const nodes = addTextBreaks(value);
+    if (nodes.length === 1 && nodes[0].type === 'text' && nodes[0].value === value) return;
+    ctx.replaceNode(node, nodes);
   },
 };
 
@@ -115,7 +164,7 @@ export default defineConfig({
   },
   markdown: {
     processor: satteri({
-      hastPlugins: [inlineCodeWrap],
+      hastPlugins: [contentEnhancements],
       features: {
         frontmatter: true,
         gfm: true,

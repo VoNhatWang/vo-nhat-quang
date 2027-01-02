@@ -1,0 +1,261 @@
+<dialog class="image-lightbox" data-image-lightbox aria-label="Image preview">
+  <button class="image-lightbox-close" type="button" data-lightbox-close aria-label="Close image preview">×</button>
+  <div class="image-lightbox-stage" data-lightbox-stage>
+    <img class="image-lightbox-image" data-lightbox-image alt="" draggable="false" />
+  </div>
+  <div class="image-lightbox-toolbar" role="group" aria-label="Image zoom controls">
+    <button class="image-lightbox-tool" type="button" data-lightbox-zoom-out aria-label="Zoom out">−</button>
+    <output class="image-lightbox-zoom" data-lightbox-zoom-level aria-live="polite">100%</output>
+    <button class="image-lightbox-tool" type="button" data-lightbox-zoom-in aria-label="Zoom in">+</button>
+    <button class="image-lightbox-tool image-lightbox-fit" type="button" data-lightbox-fit aria-label="Reset zoom">Fit</button>
+  </div>
+</dialog>
+
+<script>
+  const lightbox = document.querySelector<HTMLDialogElement>('[data-image-lightbox]');
+  const stage = document.querySelector<HTMLElement>('[data-lightbox-stage]');
+  const lightboxImage = document.querySelector<HTMLImageElement>('[data-lightbox-image]');
+  const closeButton = document.querySelector<HTMLButtonElement>('[data-lightbox-close]');
+  const zoomInButton = document.querySelector<HTMLButtonElement>('[data-lightbox-zoom-in]');
+  const zoomOutButton = document.querySelector<HTMLButtonElement>('[data-lightbox-zoom-out]');
+  const fitButton = document.querySelector<HTMLButtonElement>('[data-lightbox-fit]');
+  const zoomLevel = document.querySelector<HTMLElement>('[data-lightbox-zoom-level]');
+  const images = document.querySelectorAll<HTMLImageElement>('.article-copy img');
+
+  if (
+    lightbox &&
+    stage &&
+    lightboxImage &&
+    closeButton &&
+    zoomInButton &&
+    zoomOutButton &&
+    fitButton &&
+    zoomLevel &&
+    typeof lightbox.showModal === 'function'
+  ) {
+    const MIN_ZOOM = 0.5;
+    const MAX_ZOOM = 5;
+    const ZOOM_STEP = 1.25;
+    const state = { scale: 1, x: 0, y: 0 };
+    const pointers = new Map<number, { x: number; y: number }>();
+    let dragStart: { x: number; y: number; tx: number; ty: number } | null = null;
+    let pinchStart: {
+      distance: number;
+      scale: number;
+      lastMidX: number;
+      lastMidY: number;
+    } | null = null;
+    let moved = false;
+
+    const clampScale = (value: number) => Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, value));
+
+    const clampPan = () => {
+      const maxX = Math.max(0, (lightboxImage.offsetWidth * state.scale - stage.clientWidth) / 2);
+      const maxY = Math.max(0, (lightboxImage.offsetHeight * state.scale - stage.clientHeight) / 2);
+      state.x = Math.min(maxX, Math.max(-maxX, state.x));
+      state.y = Math.min(maxY, Math.max(-maxY, state.y));
+    };
+
+    const applyTransform = () => {
+      lightboxImage.style.transform = `translate3d(${state.x}px, ${state.y}px, 0) scale(${state.scale})`;
+      zoomLevel.textContent = `${Math.round(state.scale * 100)}%`;
+      stage.classList.toggle('is-zoomed', state.scale > 1.01);
+      zoomOutButton.disabled = state.scale <= MIN_ZOOM + 0.001;
+      zoomInButton.disabled = state.scale >= MAX_ZOOM - 0.001;
+      fitButton.disabled = Math.abs(state.scale - 1) < 0.001 && Math.abs(state.x) < 0.5 && Math.abs(state.y) < 0.5;
+    };
+
+    const resetZoom = () => {
+      state.scale = 1;
+      state.x = 0;
+      state.y = 0;
+      applyTransform();
+    };
+
+    const zoomAt = (nextScale: number, clientX: number, clientY: number) => {
+      const scale = clampScale(nextScale);
+      if (Math.abs(scale - state.scale) < 0.001) return;
+
+      const rect = stage.getBoundingClientRect();
+      const centerX = clientX - (rect.left + rect.width / 2);
+      const centerY = clientY - (rect.top + rect.height / 2);
+      const ratio = scale / state.scale;
+
+      state.x = centerX - (centerX - state.x) * ratio;
+      state.y = centerY - (centerY - state.y) * ratio;
+      state.scale = scale;
+      clampPan();
+      applyTransform();
+    };
+
+    const zoomAtCenter = (nextScale: number) => {
+      const rect = stage.getBoundingClientRect();
+      zoomAt(nextScale, rect.left + rect.width / 2, rect.top + rect.height / 2);
+    };
+
+    const openLightbox = (image: HTMLImageElement) => {
+      moved = false;
+      lightboxImage.src = image.currentSrc || image.src;
+      lightboxImage.alt = image.alt;
+      if (image.naturalWidth && image.naturalHeight) {
+        lightboxImage.width = image.naturalWidth;
+        lightboxImage.height = image.naturalHeight;
+      }
+      resetZoom();
+      lightbox.showModal();
+      document.documentElement.classList.add('lightbox-open');
+    };
+
+    for (const image of images) {
+      image.tabIndex = 0;
+      image.setAttribute('role', 'button');
+      image.setAttribute('aria-haspopup', 'dialog');
+      image.setAttribute(
+        'aria-label',
+        image.alt && image.alt !== 'image' ? `View larger image: ${image.alt}` : 'View larger image',
+      );
+      image.addEventListener('click', () => openLightbox(image));
+      image.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          openLightbox(image);
+        }
+      });
+    }
+
+    closeButton.addEventListener('click', () => lightbox.close());
+    zoomOutButton.addEventListener('click', () => zoomAtCenter(state.scale / ZOOM_STEP));
+    zoomInButton.addEventListener('click', () => zoomAtCenter(state.scale * ZOOM_STEP));
+    fitButton.addEventListener('click', resetZoom);
+
+    stage.addEventListener(
+      'wheel',
+      (event) => {
+        event.preventDefault();
+        const intensity = event.ctrlKey ? 0.008 : 0.002;
+        zoomAt(state.scale * Math.exp(-event.deltaY * intensity), event.clientX, event.clientY);
+      },
+      { passive: false },
+    );
+
+    stage.addEventListener('dblclick', (event) => {
+      event.preventDefault();
+      if (state.scale > 1.05) resetZoom();
+      else zoomAt(2.5, event.clientX, event.clientY);
+    });
+
+    stage.addEventListener('pointerdown', (event) => {
+      if (event.button !== 0 && event.pointerType === 'mouse') return;
+      try {
+        stage.setPointerCapture?.(event.pointerId);
+      } catch {
+        // Synthetic pointers and older browsers may not support pointer capture.
+      }
+      pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+      moved = false;
+
+      if (pointers.size === 1) {
+        dragStart = { x: event.clientX, y: event.clientY, tx: state.x, ty: state.y };
+        pinchStart = null;
+      } else if (pointers.size === 2) {
+        const [first, second] = [...pointers.values()];
+        pinchStart = {
+          distance: Math.hypot(first.x - second.x, first.y - second.y),
+          scale: state.scale,
+          lastMidX: (first.x + second.x) / 2,
+          lastMidY: (first.y + second.y) / 2,
+        };
+        dragStart = null;
+      }
+
+      stage.classList.add('is-dragging');
+    });
+
+    stage.addEventListener('pointermove', (event) => {
+      if (!pointers.has(event.pointerId)) return;
+      pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+
+      if (pointers.size === 2 && pinchStart) {
+        const [first, second] = [...pointers.values()];
+        const distance = Math.hypot(first.x - second.x, first.y - second.y);
+        const midX = (first.x + second.x) / 2;
+        const midY = (first.y + second.y) / 2;
+        zoomAt(pinchStart.scale * (distance / pinchStart.distance), midX, midY);
+        state.x += midX - pinchStart.lastMidX;
+        state.y += midY - pinchStart.lastMidY;
+        pinchStart.lastMidX = midX;
+        pinchStart.lastMidY = midY;
+        clampPan();
+        applyTransform();
+        moved = true;
+      } else if (pointers.size === 1 && dragStart) {
+        const dx = event.clientX - dragStart.x;
+        const dy = event.clientY - dragStart.y;
+        if (Math.abs(dx) > 2 || Math.abs(dy) > 2) moved = true;
+        state.x = dragStart.tx + dx;
+        state.y = dragStart.ty + dy;
+        clampPan();
+        applyTransform();
+      }
+    });
+
+    const endPointer = (event: PointerEvent) => {
+      pointers.delete(event.pointerId);
+      if (pointers.size < 2) pinchStart = null;
+
+      if (pointers.size === 1) {
+        const [point] = [...pointers.values()];
+        dragStart = { x: point.x, y: point.y, tx: state.x, ty: state.y };
+      } else if (pointers.size === 0) {
+        dragStart = null;
+        stage.classList.remove('is-dragging');
+      }
+    };
+
+    stage.addEventListener('pointerup', endPointer);
+    stage.addEventListener('pointercancel', endPointer);
+
+    lightbox.addEventListener('click', (event) => {
+      if (moved) {
+        moved = false;
+        return;
+      }
+      if (event.target === lightbox || event.target === stage) lightbox.close();
+    });
+
+    lightbox.addEventListener('keydown', (event) => {
+      if (event.key === '+' || event.key === '=') {
+        event.preventDefault();
+        zoomAtCenter(state.scale * ZOOM_STEP);
+      } else if (event.key === '-' || event.key === '_') {
+        event.preventDefault();
+        zoomAtCenter(state.scale / ZOOM_STEP);
+      } else if (event.key === '0') {
+        event.preventDefault();
+        resetZoom();
+      } else if (event.key.startsWith('Arrow')) {
+        event.preventDefault();
+        const step = 64;
+        if (event.key === 'ArrowLeft') state.x += step;
+        if (event.key === 'ArrowRight') state.x -= step;
+        if (event.key === 'ArrowUp') state.y += step;
+        if (event.key === 'ArrowDown') state.y -= step;
+        clampPan();
+        applyTransform();
+      }
+    });
+
+    lightbox.addEventListener('close', () => {
+      document.documentElement.classList.remove('lightbox-open');
+      pointers.clear();
+      dragStart = null;
+      pinchStart = null;
+      moved = false;
+      stage.classList.remove('is-dragging');
+      resetZoom();
+      lightboxImage.removeAttribute('src');
+      lightboxImage.style.transform = '';
+      lightboxImage.alt = '';
+    });
+  }
+</script>

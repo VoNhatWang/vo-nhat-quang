@@ -3,6 +3,7 @@ import '@fontsource-variable/geist';
 import '@fontsource/doto/latin-700.css';
 import '../styles/global.css';
 
+import ImageLightbox from '../components/ImageLightbox.astro';
 import VisitCounter from '../components/VisitCounter.astro';
 import { profile } from '../data/profile';
 import { sitePath } from '../lib/routes';
@@ -112,6 +113,7 @@ const ogImageAlt = `${profile.name} — ${profile.role}`;
         {!noindex && <VisitCounter />}
       </div>
     </footer>
+    <ImageLightbox />
     <button class="back-to-top" type="button" data-back-to-top aria-label="Back to top" tabindex="-1">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
         <path d="M12 19V5M5 12l7-7 7 7" />

@@ -24,6 +24,8 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "hyphenation.en-us": "^0.2.1",
+    "hypher": "^0.2.5",
     "typescript": "^6.0.3"
   },
   "overrides": {
