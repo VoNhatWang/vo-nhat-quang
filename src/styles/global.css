@@ -261,11 +261,22 @@ button {
   opacity: 0;
   pointer-events: none;
   white-space: nowrap;
-  text-decoration: underline;
-  text-decoration-color: var(--accent-text);
-  text-decoration-thickness: .055em;
-  text-underline-offset: .12em;
 }
+
+.magic-char:not(.magic-char-space)::after {
+  content: "";
+  position: absolute;
+  right: -.5px;
+  bottom: .09em;
+  left: -.5px;
+  height: .055em;
+  background: var(--accent-text);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 120ms ease;
+}
+
+.magic-char.is-scrambling::after { opacity: 1; }
 
 .magic-char-target,
 .magic-char-scramble {
