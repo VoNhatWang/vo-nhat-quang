@@ -14,57 +14,208 @@ import { sitePath } from '../../lib/routes';
     </header>
 
     <article class="prose article-copy project-article">
+      <nav class="project-toc" aria-label="On this page">
+        <p class="pixel-label">On this page</p>
+        <ol role="list">
+          <li><a href="#overview">Overview</a></li>
+          <li><a href="#architecture">Architecture</a></li>
+          <li><a href="#netshield">NetShield</a></li>
+          <li><a href="#ciphershield">CipherShield</a></li>
+          <li><a href="#turboboost">TurboBoost</a></li>
+          <li><a href="#dashboard">Control dashboard</a></li>
+          <li><a href="#methodology">Methodology</a></li>
+          <li><a href="#results">Results</a></li>
+          <li><a href="#evaluation">Evaluation</a></li>
+          <li><a href="#innovation">Innovation</a></li>
+          <li><a href="#future">Limitations &amp; future work</a></li>
+          <li><a href="#recognition">Recognition</a></li>
+        </ol>
+      </nav>
+
       <p>
-        WangDefender is a unified security architecture that brings network defense, data protection,
-        and system performance into a single closed-loop platform. The source code and full technical
-        report are kept private.
+        WangDefender is a unified security architecture that combines network defense, data
+        protection, and system performance optimization in one closed-loop platform. Instead of
+        stacking isolated tools, it coordinates three integrated pillars — NetShield, CipherShield,
+        and TurboBoost — around a central Java Orchestrator. The project won third place at
+        VISEF 2025–2026 and remains a private project: its source code and full technical report
+        are not publicly available.
       </p>
 
-      <h2>Architecture</h2>
+      <h2 id="overview">Overview</h2>
       <p>
-        The system is built around three coordinated pillars that share data and respond together
-        instead of operating as separate tools.
+        Modern infrastructure faces blended, rapidly changing attacks, while common tools such as
+        Fail2ban, Anti DDoS Guardian, and BitLocker each protect only one narrow layer. Gaps between
+        those layers introduce delay and weaken the overall defense. WangDefender was designed
+        around the CIA security model — Confidentiality, Integrity, and Availability — together
+        with strict performance goals: stable throughput and low latency under attack, low CPU and
+        RAM consumption, and fast encryption and decryption.
+      </p>
+      <p>
+        The system addresses four research questions: whether a unified architecture can stop
+        infrastructure-crippling attacks; whether adaptive defense outperforms static rules;
+        whether encryption can remain fast, authenticated, and integrity-preserving; and whether
+        the platform can keep CPU usage low during sustained attacks. An early prototype based only
+        on iptables became overloaded as traffic increased, which led to moving packet filtering to
+        XDP at the lowest layer of the Linux kernel.
       </p>
 
-      <h3>NetShield — adaptive network defense</h3>
+      <h2 id="architecture">Architecture</h2>
       <p>
-        NetShield monitors and defends the network across multiple layers of the Linux TCP/IP stack.
-        XDP processes packets at the driver level, iptables and ipset handle large rule sets, and a
-        userspace analyzer stores traffic characteristics in SQLite. Its XDS component
-        (XDP Dynamic Synthesizer) analyzes attack features and generates and compiles XDP rules
-        just-in-time, allowing the defense to adapt without relying only on static rules. A Java
-        monitor provides continuous supervision, alerts, and automatic activation.
+        WangDefender uses a layered, modular design split into a backend processing core and a
+        frontend control dashboard.
+      </p>
+      <ul>
+        <li>
+          <strong>Backend (system core):</strong> a central Java Orchestrator unifies NetShield,
+          CipherShield, and TurboBoost, provides RESTful APIs for configuration and control, and
+          maintains real-time bidirectional communication over TCP using WebSocket.
+        </li>
+        <li>
+          <strong>Frontend (control dashboard):</strong> a real-time monitoring, configuration, and
+          analysis interface that lets administrators observe system state, investigate incidents,
+          and intervene visually.
+        </li>
+      </ul>
+      <p>
+        The three pillars operate as one closed loop — analyze, protect, and optimize — sharing
+        data and responding together rather than waiting for independent tools to act.
       </p>
 
-      <h3>CipherShield — encryption and backup</h3>
+      <h2 id="netshield">NetShield — adaptive multi-layer network defense</h2>
       <p>
-        CipherShield is a Java-based data-protection component using AES-256-GCM for authenticated
-        encryption, HMAC-SHA-512 for file-level integrity verification, and Argon2 for key
-        protection. It also provides automated backups so data can be restored after an incident.
+        NetShield implements defense across the TCP/IP stack, combining kernel-level processing
+        (driver and network stack) with flexible userspace logic for very low-latency detection and
+        mitigation:
+      </p>
+      <ul>
+        <li>
+          <strong>XDP (C, kernel driver level):</strong> drops malicious traffic at the lowest
+          layer, extracts packet features, and forwards them to userspace for analysis.
+        </li>
+        <li>
+          <strong>Iptables (kernel network stack):</strong> controls remaining traffic with
+          specialized filtering rules.
+        </li>
+        <li>
+          <strong>Ipset (kernel network stack):</strong> supports iptables with fast updates and
+          lookups for large IP lists and IP ranges.
+        </li>
+        <li>
+          <strong>XDS — XDP Dynamic Synthesizer (Python, userspace):</strong> analyzes traffic
+          characteristics, stores blacklist and whitelist data in SQLite, then automatically
+          generates and compiles XDP code and loads it directly into the Linux kernel.
+        </li>
+        <li>
+          <strong>Java monitor (userspace):</strong> watches the system continuously, sends alerts,
+          and activates defensive mechanisms when anomalies are detected.
+        </li>
+      </ul>
+      <p>
+        Packet processing also uses batching to handle groups of packets efficiently instead of
+        treating every packet separately. Through XDS, NetShield implements a data-driven
+        programmable defense: attack features are analyzed and defensive XDP code is compiled
+        just-in-time (JIT), allowing the system to adapt to previously unknown threats instead of
+        relying on static rules.
       </p>
 
-      <h3>TurboBoost — performance optimization</h3>
+      <h2 id="ciphershield">CipherShield — encryption, integrity, and backup</h2>
       <p>
-        TurboBoost monitors CPU, RAM, and I/O in real time with OSHI and automatically tunes the
-        system for stability under load. It adjusts kernel parameters through sysctl groups
-        (System Core, Virtual Memory, File System, and Network Stack, including TCP BBR), sets the
-        CPU governor to Performance, and optimizes NIC settings such as ring buffers, queues,
-        RSS/RPS/XPS steering, interrupt coalescing, IRQ affinity, NAPI, and GRO/LRO.
+        CipherShield is written entirely in Java and protects stored data through strong
+        cryptography and automated backup:
+      </p>
+      <ul>
+        <li>
+          <strong>AES-256-GCM:</strong> high-speed authenticated symmetric encryption for large data
+          workloads, aligned with NIST/ISO standards.
+        </li>
+        <li>
+          <strong>HMAC-SHA-512:</strong> file-level integrity verification that detects and prevents
+          truncation, tampering, or replacement of data.
+        </li>
+        <li>
+          <strong>Argon2:</strong> memory-hard cryptographic hashing used to manage and protect
+          keys, resistant to hardware-accelerated guessing with GPUs or ASICs.
+        </li>
+        <li>
+          <strong>Automated backup:</strong> keeps recoverable copies so data can be restored after
+          an incident.
+        </li>
+      </ul>
+
+      <h2 id="turboboost">TurboBoost — automated performance optimization</h2>
+      <p>
+        TurboBoost is a Java optimization engine that keeps the server stable under load by
+        combining real-time monitoring with deep kernel and network-hardware tuning:
+      </p>
+      <ul>
+        <li>
+          <strong>OSHI Core:</strong> monitors CPU, RAM, and I/O in real time.
+        </li>
+        <li>
+          <strong>Kernel tuning via sysctl:</strong> adjusts four groups — System Core, Virtual
+          Memory, File System, and Network Stack (including TCP/IP, BBR congestion control, and
+          security settings) — and sets the CPU governor to Performance.
+        </li>
+        <li>
+          <strong>NIC tuning at driver and hardware level:</strong> expands ring buffers and
+          queues; applies packet steering with RSS/RPS/XPS; manages interrupts with interrupt
+          coalescing, IRQ affinity, and NAPI; and enables hardware offloading with GRO/LRO to raise
+          throughput and reduce packet-processing latency.
+        </li>
+      </ul>
+
+      <h2 id="dashboard">Control dashboard</h2>
+      <p>
+        The frontend is a real-time monitoring, configuration, and analysis center built with:
+      </p>
+      <ul>
+        <li>
+          <strong>Next.js (React, TypeScript):</strong> modern web foundation with server-side
+          rendering (SSR) for speed and security.
+        </li>
+        <li>
+          <strong>Tailwind CSS</strong> for a fast, flexible, optimized interface.
+        </li>
+        <li>
+          <strong>Font Awesome</strong> for clear visual icons and better usability.
+        </li>
+        <li>
+          <strong>WebSocket</strong> for real-time bidirectional data exchange between client and
+          server.
+        </li>
+        <li>
+          <strong>Axios</strong> as the RESTful HTTP client for API requests.
+        </li>
+        <li>
+          <strong>Leaflet</strong> to map attack sources by geographic coordinates.
+        </li>
+        <li>
+          <strong>Chart.js</strong> to render live system metrics as dynamic charts.
+        </li>
+      </ul>
+
+      <h2 id="methodology">Methodology and deployment</h2>
+      <p>
+        The project followed a three-phase experimental process: research and design (defining the
+        reference security model and evaluation criteria), system development (implementing the
+        three pillars and the dashboard), and testing and evaluation (real-world deployment plus
+        simulated attack scenarios, followed by quantitative review and tuning).
+      </p>
+      <p>
+        WangDefender was deployed on physical servers for realistic measurements. The primary test
+        server in Singapore ran Ubuntu Server 24.04 LTS on an AMD Ryzen 7 5800X with 128 GB DDR4
+        3200 MHz RAM, 2 × 1 TB NVMe drives in RAID 1, an Intel X550 Dual Port 10 GbE network card,
+        and 1 Gbps bandwidth. The system was evaluated on servers in Singapore and Vietnam and
+        independently on a customer server, including validation on a company's infrastructure.
+        Tests used real, unpredictable mixed attacks such as TCP SYN Flood and TCP ACK Flood rather
+        than only simulations.
       </p>
 
-      <h3>Control dashboard</h3>
+      <h2 id="results">Results</h2>
       <p>
-        A web dashboard built with Next.js, React, TypeScript, Tailwind CSS, WebSocket, Axios,
-        Leaflet, and Chart.js gives administrators live system status, configuration controls,
-        attack-source mapping, and dynamic charts.
+        Under real DDoS traffic, NetShield eliminated almost all attack traffic while legitimate
+        traffic remained unaffected:
       </p>
-
-      <h2>Results</h2>
-      <p>
-        WangDefender was tested on physical servers in Singapore and Vietnam against real traffic
-        rather than only simulations.
-      </p>
-
       <table>
         <thead>
           <tr>
@@ -91,13 +242,102 @@ import { sitePath } from '../../lib/routes';
           </tr>
         </tbody>
       </table>
-
       <p>
-        Encryption and decryption of a 1 GB file took 5.82 seconds and 5.32 seconds respectively,
-        while maintaining data integrity.
+        Before NetShield, the server became congested with unstable connections and service
+        interruptions; after activation, attack traffic was nearly eliminated. With NetShield and
+        TurboBoost running together, CPU usage dropped from above 90% to a stable level below 15%.
+        For CipherShield, encrypting and decrypting a 1 GB file took 5.82 seconds and 5.32 seconds
+        respectively while preserving data integrity.
       </p>
 
-      <h2>Recognition</h2>
+      <h2 id="evaluation">Evaluation and comparison</h2>
+      <p>
+        WangDefender proved stable, effective, and cost-efficient in real operation. An independent
+        customer evaluation noted that it cost less and solved problems that previous solutions did
+        not address, while the system is suitable for government agencies, enterprises, educational
+        institutions, healthcare facilities, data centers, and critical digital infrastructure.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Criterion</th>
+            <th>WangDefender</th>
+            <th>Anti DDoS Guardian</th>
+            <th>Fail2ban</th>
+            <th>BitLocker</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Protection scope</td>
+            <td>Unified: network, data, performance</td>
+            <td>DDoS and brute-force</td>
+            <td>Spam and brute-force</td>
+            <td>Disk encryption</td>
+          </tr>
+          <tr>
+            <td>Attack adaptation</td>
+            <td>Automatic analysis and adaptation (XDS)</td>
+            <td>None</td>
+            <td>Passive, log-based</td>
+            <td>None</td>
+          </tr>
+          <tr>
+            <td>Performance</td>
+            <td>High speed, low resource usage</td>
+            <td>Slow, resource-heavy</td>
+            <td>Slow, resource-heavy</td>
+            <td>Depends on algorithm</td>
+          </tr>
+          <tr>
+            <td>Data safety</td>
+            <td>Strong encryption and backup</td>
+            <td>None</td>
+            <td>None</td>
+            <td>Encryption only, no backup</td>
+          </tr>
+          <tr>
+            <td>Interface</td>
+            <td>Friendly, complete, visual</td>
+            <td>Friendly, less visual</td>
+            <td>None</td>
+            <td>Friendly, less visual</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2 id="innovation">Innovation and technical contribution</h2>
+      <p>
+        The core innovation is architectural: replacing a collection of disconnected tools with a
+        unified three-pillar design that removes processing delays between components. XDP moves
+        packet inspection to the lowest layer of the operating system, while XDS closes the loop by
+        analyzing attack characteristics, generating XDP code, and loading it into the Linux kernel
+        in real time for new attack variants.
+      </p>
+      <p>
+        The design pairs high-speed kernel-level filtering with flexible userspace business logic,
+        and applies deep optimization directly to the Linux kernel and network hardware. Together,
+        these techniques turn an ordinary server into a high-performance dedicated security
+        appliance.
+      </p>
+
+      <h2 id="future">Limitations, future work, and recommendations</h2>
+      <p>
+        Because WangDefender intervenes directly in core system components, its advanced controls
+        may present a learning barrier for general users without server administration experience.
+        Future work will continue optimizing performance and expand specialized defenses such as
+        Service Filter for per-service traffic filtering, with the long-term goal of becoming a
+        trusted unified security platform for Vietnam and international use.
+      </p>
+      <p>
+        For best results, the system should run on stable, adequately configured infrastructure,
+        with operating parameters tuned to actual needs and the operating system and WangDefender
+        kept up to date. Target deployments include government agencies, enterprises, educational
+        and healthcare organizations, data centers, and critical digital infrastructure seeking
+        stronger security, lower operating cost, and greater self-reliance.
+      </p>
+
+      <h2 id="recognition">Recognition</h2>
       <p>
         WangDefender won third place at {wangDefender.competition}. It is a private project and its
         source code is not publicly available.
