@@ -64,7 +64,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin);
         {!noindex && <VisitCounter />}
       </div>
     </footer>
-    <button class="back-to-top" type="button" data-back-to-top data-home={sitePath()} aria-label="Back to home">
+    <button class="back-to-top" type="button" data-back-to-top aria-label="Back to top">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
         <path d="M12 19V5M5 12l7-7 7 7" />
       </svg>
@@ -77,7 +77,6 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin);
 
   if (backToTop) {
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const homeUrl = new URL(backToTop.dataset.home ?? '/', window.location.origin);
     const updateVisibility = () => {
       const visible = window.scrollY > 420;
       backToTop.classList.toggle('is-visible', visible);
@@ -88,13 +87,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin);
     updateVisibility();
 
     backToTop.addEventListener('click', () => {
-      const currentPath = window.location.pathname.replace(/\/$/, '');
-      const homePath = homeUrl.pathname.replace(/\/$/, '');
-      if (currentPath === homePath) {
-        window.scrollTo({ top: 0, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
-      } else {
-        window.location.href = homeUrl.href;
-      }
+      window.scrollTo({ top: 0, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
     });
   }
 </script>
